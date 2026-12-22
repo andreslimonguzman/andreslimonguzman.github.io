@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muestrario de escenas</title>
+<meta name="claude:search" content="Muestrario interactivo en español con 14 efectos de páginas por escenas: partículas, fundidos, titulares, celular paso a paso, recorrido de lado, muro en movimiento y más. Cada ejemplo dice de dónde sale la idea, qué hace y para qué sirve. Se marcan los favoritos y se copia la lista. Fondos negro, lila y crema con letra cursiva grande. Catálogo de scrollytelling.">
+<meta name="theme-color" content="#0b0a0e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--k:#0b0a0e;--c:#f3eee4;--l:#c6bad2;--t:#29232f;--r:#ff7a5c;--se:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;background:var(--k)}
+body{margin:0;background:var(--k);color:var(--c);font:17px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,h4,p,dl,dd{margin:0}a{color:inherit;text-underline-offset:3px}
+h1,h2,h3,.xl,.gr{font-family:var(--se);font-style:italic;font-weight:400;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+button,a,input{touch-action:manipulation}
+button{font:600 16px/1 "DM Sans",system-ui,sans-serif;min-height:46px;padding:0 20px;border-radius:99px;border:1.5px solid currentColor;background:none;color:inherit;cursor:pointer;user-select:none;-webkit-user-select:none;transition:transform .12s ease-out}
+button:active{transform:scale(.96)}:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* portada */
+.hero{position:relative;min-height:100svh;display:grid;align-content:end;padding:24px max(5vw,20px) 96px;overflow:hidden}
+.hero>div{position:relative;max-width:860px}
+h1{font-size:clamp(50px,9vw,112px)}
+.hero p{margin:18px 0 0;max-width:34em;color:#d6d0dc}
+nav{background:var(--l);color:var(--t);padding:56px max(5vw,20px);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));column-gap:32px}
+nav a{display:flex;gap:14px;align-items:baseline;min-height:48px;padding:12px 0;text-decoration:none;border-bottom:1px solid #29232f40;font-weight:500}
+nav b{font:italic 500 24px/1 var(--se);width:1.3em}
+/* ejemplos */
+.ej.k{background:var(--k);color:var(--c)}.ej.c{background:var(--c);color:var(--t)}.ej.l{background:var(--l);color:var(--t)}
+.info{padding:88px max(5vw,20px) 44px;max-width:1240px;margin:auto}
+h2{font-size:clamp(38px,6vw,72px);display:flex;gap:.35em;align-items:baseline}h2 b{font-weight:400;opacity:.5}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px 36px;margin:28px 0}
+dt{font-size:14px;opacity:.72}dd{font-weight:500}
+.gus[aria-pressed=true]{background:var(--r);border-color:var(--r);color:#1d1118}
+/* escena: sin movimiento se lee apilada; .mov la vuelve fija */
+.st{position:relative;overflow:hidden;min-height:70svh;display:grid;align-content:center}
+.mov .s{height:calc(var(--h)*100svh)}
+.mov .st{position:sticky;top:0;height:100svh}
+.xl{font-size:clamp(54px,min(12vw,15svh),160px)}.gr{font-size:clamp(42px,7vw,92px)}
+.f{padding:12vh max(6vw,20px)}
+.mov .f{position:absolute;inset:0;display:grid;align-content:center}
+.bajo,.alto{position:relative;padding:0 max(6vw,20px)}
+.mov .bajo,.mov .alto{position:absolute;left:0;right:0;display:grid}.mov .bajo{bottom:13svh}.mov .alto{top:12svh}
+.mov .bajo>*,.mov .alto>*,.mov .tx>*{grid-area:1/1}
+html:not(.mov) .st canvas{position:relative;height:60svh}
+[data-c=dia]~.alto{color:#fff}
+.pal{position:absolute;left:0;right:0;bottom:calc(7svh + 60px);display:flex;gap:12px;justify-content:center;align-items:center;padding:0 20px}
+input{font:500 18px "DM Sans",sans-serif;color:var(--c);background:#1a1820;border:1.5px solid #8d8597;border-radius:12px;height:48px;padding:0 14px;width:170px}
+.lin{padding:0 max(6vw,20px)}.lin span{display:block;overflow:hidden;padding:.04em .06em .16em 0}.lin i{display:block}
+.lee{font-size:clamp(28px,4.6vw,58px);line-height:1.22;letter-spacing:-.02em;font-weight:500;padding:0 max(7vw,20px);max-width:1240px;margin:auto}
+.num{padding:0 max(6vw,20px)}.num b{display:block;font:400 clamp(92px,25vw,360px)/.85 var(--se);font-style:italic;letter-spacing:-.05em;font-variant-numeric:lining-nums tabular-nums}
+.num span{display:block;margin-top:28px;font-size:clamp(20px,3vw,34px)}.bar{height:3px;background:#ffffff26;margin:26px 0 16px}.bar i{display:block;height:100%;background:var(--r);transform-origin:0 0;transform:scaleX(var(--p,1))}small{font-size:14px;opacity:.75}
+/* celular */
+.cel{display:grid;grid-template-columns:1fr auto;gap:5vw;align-items:center;padding:30px max(7vw,20px);width:100%;max-width:1240px;margin:auto}.tx{display:grid}
+.tel{width:min(290px,37svh);aspect-ratio:.49;border-radius:46px;background:#16131a;padding:10px;box-shadow:0 0 0 2px #6d6477,0 40px 70px #29232f70;transform:rotate(calc(5deg - var(--p,.5)*10deg))}
+.pan{position:relative;height:100%;border-radius:37px;background:#fbf9f5;color:var(--t);overflow:hidden}
+.pan::before{content:"";position:absolute;z-index:2;top:10px;left:34%;right:34%;height:20px;border-radius:20px;background:#16131a}
+.pan>div{position:absolute;inset:0;padding:58px 18px 18px}html:not(.mov) .pan>div:not(:first-child){display:none}
+h4{font:italic 500 30px/1.1 var(--se);margin-bottom:16px}.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.cal i{font-style:normal;font-size:13px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:#ece6f0}.cal .si,.ho.si{background:var(--t);color:#fff}
+.ho{padding:11px;border-radius:14px;background:#ece6f0;margin-bottom:9px;text-align:center;font-weight:500}.pan .ok{text-align:center;padding-top:32%}.ok svg{width:86px;fill:none;stroke:#1f4d4a;stroke-width:3;margin-bottom:16px}.ok circle{fill:#d5e4df;stroke:none}.ok h4{margin-bottom:4px}
+/* recorrido, muro, pila, cuadrícula */
+.riel{display:flex;gap:20px;padding:0 max(6vw,20px);width:max-content}html:not(.mov) .riel{width:auto;flex-wrap:wrap}
+.riel article,.pila article{border-radius:28px;padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:24px;color:var(--t)}
+.riel article{width:min(76vw,520px);height:min(66svh,560px)}h3{font-size:clamp(46px,7vw,84px)}.riel p,.pila p{font-size:clamp(18px,2vw,23px);max-width:22em}
+.suelta{position:relative;height:88svh;overflow:hidden}
+.muro{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;padding:0 14px;height:100%;-webkit-mask:linear-gradient(#0000,#000 18%,#000 82%,#0000);mask:linear-gradient(#0000,#000 18%,#000 82%,#0000)}
+.muro>div{height:max-content;animation:sube 46s linear infinite}.muro>div:nth-child(even){animation-direction:reverse;animation-duration:58s}
+@keyframes sube{to{transform:translateY(-50%)}}
+.muro figure{margin:0 0 14px;padding:14px;border-radius:20px;background:#17151d;font-weight:500;line-height:1.25}.muro img{display:block;width:100%;margin-bottom:12px}
+html:not(.mov) .muro>div,.pausa .muro>div{animation-play-state:paused}
+.pila{padding:0 max(5vw,16px) 12vh;max-width:1240px;margin:auto}
+.pila article{height:62svh;margin-bottom:24px}.mov .pila article{position:sticky;top:calc(7svh + var(--i)*16px);margin-bottom:22svh;transform-origin:50% 0;transform:scale(var(--z,1))}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);width:min(86vw,72svh);aspect-ratio:1;margin:auto}
+.grid i{background-size:400% 400%;transform:translate(calc(var(--x)*(1 - var(--e,1))),calc(var(--y)*(1 - var(--e,1)))) rotate(calc(var(--g)*(1 - var(--e,1)))) scale(1.004)}
+.hoyo{clip-path:circle(calc(6% + var(--p,1)*110%) at 50% 50%)}#e13 .f{text-align:center}html:not(.mov) .hoyo{clip-path:none}
+.luz{height:100%;display:grid;place-content:center;text-align:center;padding:20px;touch-action:pan-y;background:radial-gradient(circle 38vmax at var(--mx,38%) var(--my,46%),#5d4b73,#1b1622 60%,var(--k))}
+.luz p{color:#0000;background:radial-gradient(circle max(150px,17vmax) at calc(var(--mx,38%) - var(--ox,0px)) calc(var(--my,46%) - var(--oy,0px)),#fff,#e7dcf2 55%,#ffffff12);-webkit-background-clip:text;background-clip:text;padding:.1em}
+/* cierre */
+.fin{background:var(--l);color:var(--t);padding:96px max(5vw,20px) 80px}.fin h2{display:block}.fin p{margin:20px 0;max-width:36em}.fin ol{padding:0;margin:26px 0;list-style:none;font:italic 400 clamp(26px,3.4vw,40px)/1.25 var(--se)}
+.fin button{background:var(--t);color:#fff;border-color:var(--t)}
+.barra{position:fixed;z-index:9;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:99px;background:#29232f;color:#fff;box-shadow:0 6px 24px #0007;white-space:nowrap}
+.barra>*{border:0;font:600 15px/46px "DM Sans",sans-serif;min-height:46px;padding:0 16px;border-radius:99px;text-decoration:none}
+@media(max-width:640px){.cel{grid-template-columns:1fr;gap:22px;justify-items:center;text-align:center}.info{padding-top:72px}.mov .cel{padding-bottom:80px}}
+@media(hover:hover) and (pointer:fine){button:hover,.barra a:hover{background:#ffffff24}.gus[aria-pressed=true]:hover{background:var(--r)}nav a:hover{border-color:var(--t)}.fin button:hover{background:#43394d}}
+</style>
+</head>
+<body>
+<header class="hero" id="inicio"><canvas data-c="portada" aria-hidden="true"></canvas>
+<div><h1>Esto es lo que puede hacer una página.</h1><p>Son 14 ejemplos en vivo. Baja despacio y luego regresa. Toca “Me gusta” en los que quieras usar y al final copias tu lista.</p></div></header>
+<nav id="indice" aria-label="Ejemplos"><a href="#e1"><b>1</b> Puntos que se vuelven señales</a><a href="#e2"><b>2</b> Estrellas que escriben tu palabra</a><a href="#e3"><b>3</b> Escenas que se funden</a><a href="#e4"><b>4</b> Titular que sube por líneas</a><a href="#e5"><b>5</b> Texto que se enciende al leer</a><a href="#e6"><b>6</b> Número gigante que cuenta</a><a href="#e7"><b>7</b> Celular paso a paso</a><a href="#e8"><b>8</b> Un día completo con el dedo</a><a href="#e9"><b>9</b> Recorrido de lado</a><a href="#e10"><b>10</b> Muro que se mueve solo</a><a href="#e11"><b>11</b> Tarjetas que se apilan</a><a href="#e12"><b>12</b> Cuadrícula que se arma</a><a href="#e13"><b>13</b> Ventana que se abre</a><a href="#e14"><b>14</b> Luz que sigue tu dedo</a></nav>
+<main>
+<section class="ej k" id="e1">
+<header class="info"><h2><b>1</b>Puntos que se vuelven señales</h2>
+<dl><div><dt>De dónde sale</dt><dd><a href="https://auday.ai/">auday.ai</a>, <a href="https://github.com/MengTo/Skills">MengTo/Skills</a></dd></div><div><dt>Qué hace</dt><dd>Una nube de puntos se ordena en cuatro ondas mientras bajas.</dd></div><div><dt>Te sirve para</dt><dd>Abrir una página y explicar “de tanto ruido, saco esto claro”.</dd></div></dl>
+<button class="gus" data-n="1" data-t="Puntos que se vuelven señales" aria-pressed="false">Me gusta</button></header>
+<div class="s" data-s style="--h:2.4"><div class="st"><canvas data-c="senales" aria-hidden="true"></canvas><div class="bajo"><p class="gr" data-b="0 .5">Mucho ruido.</p><p class="gr" data-b=".45 1">Cuatro señales claras.</p></div></div></div>
+</section>
+<section class="ej k" id="e2">
+<header class="info"><h2><b>2</b>Estrellas que escriben tu palabra</h2>
+<dl><div><dt>De dónde sale</dt><dd><a href="https://github.com/midudev/margarethamilton.dev">margarethamilton.dev</a></dd></div><div><dt>Qué hace</dt><dd>Las estrellas viajan y forman una palabra. Escribe la tuya abajo.</dd></div><div><dt>Te sirve para</dt><dd>Presentar un nombre, una marca o una fecha.</dd></div></dl>
+<button class="gus" data-n="2" data-t="Estrellas que escriben tu palabra" aria-pressed="false">Me gusta</button></header>
+<div class="s" data-s style="--h:2.2"><div class="st"><canvas data-c="palabra" aria-hidden="true"></canvas><form class="pal"><label for="palabra">Tu palabra</label><input id="palabra" maxlength="10" value="Hola" autocomplete="off" enterkeyhint="done"></form></div></div>
+</section>
+<section class="ej k" id="e3">
+<header class="info"><h2><b>3</b>Escenas que se funden</h2>
+<dl><div><dt>De dónde sale</dt><dd><a href="https://auday.ai/">auday.ai</a>, <a href="https://github.com/midudev/margarethamilton.dev">margarethamilton.dev</a>, <a href="https://github.com/nateherkai/scroll-craft">scroll-craft</a></dd></div><div><dt>Qué hace</dt><dd>La pantalla se queda quieta. Cambian la frase y el color de fondo.</dd></div><div><dt>Te sirve para</dt><dd>Contar una historia corta, una idea a la vez.</dd></div></dl>
+<button class="gus" data-n="3" data-t="Escenas que se funden" aria-pressed="false">Me gusta</button></header>
+<div class="s" data-s style="--h:3.6"><div class="st"><div class="f" style="background:#0b0a0e;color:#f3eee4" data-b="0 .36"><p class="xl">Primero,<br>el problema.</p></div><div class="f" style="background:#c6bad2;color:#29232f" data-b=".32 .7"><p class="xl">Luego,<br>el giro.</p></div><div class="f" style="background:#f3eee4;color:#29232f" data-b=".66 1"><p class="xl">Al final,<br>la calma.</p></div></div></div>
+</section>
+<section class="ej c" id="e4">
+<header class="info"><h2><b>4</b>Titular que sube por líneas</h2>
+<dl><div><dt>De dónde sale</dt><dd><a href="https://github.com/nateherkai/scroll-craft">scroll-craft</a>, <a href="https://github.com/codrops/OnScrollTypographyAnimations">OnScrollTypography</a></dd></div><div><dt>Qué hace</dt><dd>Cada línea sale de abajo, una tras otra.</dd></div><div><dt>Te sirve para</dt><dd>Darle peso a la frase más importante.</dd></div></dl>
+<button class="gus" data-n="4" data-t="Titular que sube por líneas" aria-pressed="false">Me gusta</button></header>
+<div class="s" data-s style="--h:1.9"><div class="st"><p class="xl lin"><span><i>Las cosas buenas</i></span> <span><i>llegan despacio,</i></span> <span><i>una línea</i></span> <span><i>a la vez.</i></span></p></div></div>
+</section>
+<section class="ej l" id="e5">
+<header class="info"><h2><b>5</b>Texto que se enciende al leer</h2>
+<dl><div><dt>De dónde sale</dt><dd><a href="https://github.com/codrops/OnScrollTypographyAnimations">OnScrollTypography</a></dd></div><div><dt>Qué hace</dt><dd>Las palabras se encienden a tu paso.</dd></div><div><dt>Te sirve para</dt><dd>Que la gente sí lea un párrafo que importa.</dd></div></dl>
+<button class="gus" data-n="5" data-t="Texto que se enciende al leer" aria-pressed="false">Me gusta</button></header>
+<div class="s" data-s style="--h:2.2"><div class="st"><p class="lee">Casi nadie lee un párrafo completo en internet. Pero si las palabras se encienden conforme avanzas, los ojos las siguen solos, y cuando te das cuenta ya llegaste al final.</p></div></div>
+</section>
+<section class="ej k" id="e6">
+<header class="info"><h2><b>6</b>Número gigante que cuenta</h2>
+<dl><div><dt>De dónde sale</dt><dd><a href="https://auday.ai/">auday.ai</a></dd></div><div><dt>Qué hace</dt><dd>El número sube mientras bajas y se detiene en el dato real.</dd></div><div><dt>Te sirve para</dt><dd>Mostrar un resultado, un precio o un avance.</dd></div></dl>
+<button class="gus" data-n="6" data-t="Número gigante que cuenta" aria-pressed="false">Me gusta</button></header>
+<div class="s" data-s style="--h:2"><div class="st"><div class="num"><p><b id="n">17,547</b> <span>pixeles de alto mide auday.ai</span></p><div class="bar"><i></i></div><small>Lo medí el 22 de diciembre de 2026 en una ventana de 1440 × 900.</small></div></div></div>
+</section>
+<section class="ej l" id="e7">
+<header class="info"><h2><b>7</b>Celular paso a paso</h2>
+<dl><div><dt>De dónde sale</dt><dd><a href="https://auday.ai/">auday.ai</a>, <a href="https://github.com/picturepan2/devices.css">devices.css</a></dd></div><div><dt>Qué hace</dt><dd>El celular se queda fijo y su pantalla cambia con cada paso.</dd></div><div><dt>Te sirve para</dt><dd>Enseñar cómo se usa una app.</dd></div></dl>
+<button class="gus" data-n="7" data-t="Celular paso a paso" aria-pressed="false">Me gusta</button></header>
+<div class="s" data-s style="--h:3.4"><div class="st"><div class="cel"><div class="tx"><p class="gr" data-b="0 .35">Escoges el día.</p><p class="gr" data-b=".32 .69">Luego la hora.</p><p class="gr" data-b=".66 1">Y ya quedó.</p></div><div class="tel" aria-hidden="true"><div class="pan"><div data-b="0 .35"><h4>Enero</h4><div class="cal"></div></div><div data-b=".32 .69"><h4>Viernes 15</h4><p class="ho">19:00</p><p class="ho si">20:30</p><p class="ho">21:15</p><p class="ho">22:00</p></div><div data-b=".66 1" class="ok"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="28"/><path d="M18 31l8 8 16-18"/></svg><h4>Mesa lista</h4><p>Viernes 15, 20:30</p></div></div></div></div></div></div>
+</section>
+<section class="ej k" id="e8">
+<header class="info"><h2><b>8</b>Un día completo con el dedo</h2>
+<dl><div><dt>De dónde sale</dt><dd><a href="https://github.com/m5kr1pka/canvas-scroll-clip">canvas-scroll-clip</a></dd></div><div><dt>Qué hace</dt><dd>Al bajar pasa el tiempo; al subir, regresa. Aquí es un dibujo. Con tus fotos o tu video funciona igual.</dd></div><div><dt>Te sirve para</dt><dd>Girar un producto, recorrer una casa o mostrar un antes y después.</dd></div></dl>
+<button class="gus" data-n="8" data-t="Un día completo con el dedo" aria-pressed="false">Me gusta</button></header>
+<div class="s" data-s style="--h:4"><div class="st"><canvas data-c="dia" aria-hidden="true"></canvas><div class="alto"><p class="gr" data-b="0 .27">Amanece.</p><p class="gr" data-b=".25 .52">Mediodía.</p><p class="gr" data-b=".5 .77">Cae la tarde.</p><p class="gr" data-b=".75 1">Alguien prende la luz.</p></div></div></div>
+</section>
+<section class="ej c" id="e9">
+<header class="info"><h2><b>9</b>Recorrido de lado</h2>
+<dl><div><dt>De dónde sale</dt><dd><a href="https://github.com/nateherkai/scroll-craft">scroll-craft</a></dd></div><div><dt>Qué hace</dt><dd>Tú bajas y la página avanza hacia un lado.</dd></div><div><dt>Te sirve para</dt><dd>Catálogos, líneas de tiempo o varias opciones.</dd></div></dl>
+<button class="gus" data-n="9" data-t="Recorrido de lado" aria-pressed="false">Me gusta</button></header>
+<div class="s" data-s style="--h:3.6"><div class="st"><div class="riel"><article style="background:#29232f;color:#f3eee4"><h3>Restaurante</h3><p>El menú como recorrido de platillos.</p></article><article style="background:#c6bad2"><h3>Evento</h3><p>El programa, hora por hora.</p></article><article style="background:#ff7a5c"><h3>Producto</h3><p>Una ventaja por tarjeta.</p></article><article style="background:#1f4d4a;color:#f3eee4"><h3>Viaje</h3><p>Un lugar por parada.</p></article><article style="background:#fff"><h3>Reporte</h3><p>Un hallazgo a la vez.</p></article></div></div></div>
+</section>
+<section class="ej k" id="e10">
+<header class="info"><h2><b>10</b>Muro que se mueve solo</h2>
+<dl><div><dt>De dónde sale</dt><dd><a href="https://auday.ai/">auday.ai</a>, <a href="https://github.com/Vahan0799/infinite-marquee">infinite-marquee</a></dd></div><div><dt>Qué hace</dt><dd>Columnas de tarjetas que suben y bajan sin parar. Se detiene con Pausar.</dd></div><div><dt>Te sirve para</dt><dd>Mostrar que hay mucho: fotos, trabajos o frases.</dd></div></dl>
+<button class="gus" data-n="10" data-t="Muro que se mueve solo" aria-pressed="false">Me gusta</button></header>
+<div class="suelta"><div class="muro" aria-hidden="true"></div></div>
+</section>
+<section class="ej c" id="e11">
+<header class="info"><h2><b>11</b>Tarjetas que se apilan</h2>
+<dl><div><dt>De dónde sale</dt><dd><a href="https://github.com/codrops/StickySections">StickySections</a></dd></div><div><dt>Qué hace</dt><dd>Cada tarjeta llega y tapa a la anterior.</dd></div><div><dt>Te sirve para</dt><dd>Pasos, servicios o razones para elegirte.</dd></div></dl>
+<button class="gus" data-n="11" data-t="Tarjetas que se apilan" aria-pressed="false">Me gusta</button></header>
+<div class="pila"><article style="background:#29232f;color:#f3eee4"><h3>Escuchar</h3><p>Primero entiendo qué quieres lograr.</p></article><article style="background:#c6bad2"><h3>Dibujar</h3><p>Luego te enseño una versión sencilla.</p></article><article style="background:#1f4d4a;color:#f3eee4"><h3>Probar</h3><p>La abres en tu celular y me dices.</p></article><article style="background:#ff7a5c"><h3>Lanzar</h3><p>Se publica cuando tú digas.</p></article></div>
+</section>
+<section class="ej k" id="e12">
+<header class="info"><h2><b>12</b>Cuadrícula que se arma</h2>
+<dl><div><dt>De dónde sale</dt><dd><a href="https://github.com/theoplawinski/codrops-sticky-grid-scroll">sticky-grid-scroll</a></dd></div><div><dt>Qué hace</dt><dd>Piezas regadas que se juntan hasta formar una sola imagen.</dd></div><div><dt>Te sirve para</dt><dd>Portafolios, equipos o “todo encaja”.</dd></div></dl>
+<button class="gus" data-n="12" data-t="Cuadrícula que se arma" aria-pressed="false">Me gusta</button></header>
+<div class="s" data-s style="--h:2.4"><div class="st"><div class="grid" aria-hidden="true"></div></div></div>
+</section>
+<section class="ej c" id="e13">
+<header class="info"><h2><b>13</b>Ventana que se abre</h2>
+<dl><div><dt>De dónde sale</dt><dd><a href="https://github.com/codrops/SeamTransitions">SeamTransitions</a></dd></div><div><dt>Qué hace</dt><dd>Un círculo crece hasta que estás dentro de otra escena.</dd></div><div><dt>Te sirve para</dt><dd>Cambiar de tema con sorpresa.</dd></div></dl>
+<button class="gus" data-n="13" data-t="Ventana que se abre" aria-pressed="false">Me gusta</button></header>
+<div class="s" data-s style="--h:2.4"><div class="st"><div class="f" style="background:#f3eee4;color:#29232f"><p class="xl">Afuera</p></div><div class="f hoyo" style="background:#1f4d4a;color:#f3eee4"><p class="xl">Adentro</p></div></div></div>
+</section>
+<section class="ej k" id="e14">
+<header class="info"><h2><b>14</b>Luz que sigue tu dedo</h2>
+<dl><div><dt>De dónde sale</dt><dd><a href="https://github.com/nateherkai/scroll-craft">scroll-craft</a></dd></div><div><dt>Qué hace</dt><dd>Pasa el dedo o el mouse: la luz descubre el texto.</dd></div><div><dt>Te sirve para</dt><dd>Dar un momento de juego o guardar un secreto.</dd></div></dl>
+<button class="gus" data-n="14" data-t="Luz que sigue tu dedo" aria-pressed="false">Me gusta</button></header>
+<div class="suelta"><div class="luz"><p class="xl">Aquí<br>había algo<br>escondido.</p></div></div>
+</section>
+<section class="fin" id="lista"><h2>Tu lista</h2><p id="vacia">Todavía no marcas ninguno. Toca “Me gusta” en los ejemplos que te llamen y aparecen aquí.</p><ol id="ol"></ol><button id="copia">Copiar mi lista</button> <span id="aviso" role="status"></span>
+<p>Las ideas vienen de los sitios que cita cada ejemplo. El código y los dibujos de esta página se hicieron desde cero, sin librerías. La reserva del celular y los textos son de muestra.</p></section></main>
+<div class="barra"><a href="#indice">Índice</a><button id="pausa" aria-pressed="false">Pausar</button><a href="#lista">Mi lista <span id="cta">0</span></a></div>
+<script>
+{
+const R=document.documentElement,$=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)];
+const cl=(n,a=0,b=1)=>Math.min(b,Math.max(a,n)),seg=(p,a,b)=>cl((p-a)/(b-a)),ez=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!quieto)R.classList.add('mov');
+let pausa=quieto;const guarda=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},lee=k=>{try{return localStorage.getItem(k)}catch{}};
+let s0=7;const rnd=()=>(s0=(s0*16807)%2147483647)/2147483647;
+
+/* contenido repetido */
+$('.cal').innerHTML=Array.from({length:31},(_,i)=>`<i class="${i==14?'si':''}">${i+1}</i>`).join('');
+{const p=$('.lee');p.innerHTML=p.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ')}
+{ // figuras de puntos para el muro
+const F=[['Una ola tranquila',(x,y)=>Math.abs(y-Math.sin(x*3.4)*.32)<.3?1-Math.abs(y-Math.sin(x*3.4)*.32)*2:0,'#a9c4d6'],['Luna de la tarde',(x,y)=>Math.hypot(x,y)<.8&&Math.hypot(x-.36,y+.1)>.62?.9:0,'#e4d3a6'],['Volver a empezar',(x,y)=>{const r=Math.hypot(x,y);return r<.85?.5+.5*Math.sin(r*16-Math.atan2(y,x)):0},'#c6bad2'],['Una hoja nueva',(x,y)=>Math.abs(y)<.52*Math.cos(x*1.75)&&Math.abs(x)<.9?(Math.abs(y)<.05?.1:.8):0,'#9fc09a'],['Tres cerros',(x,y)=>y>Math.min(Math.abs(x+.6)*1.1-.1,Math.abs(x)*1.2-.6,Math.abs(x-.65)*1.1-.2)?.35+y*.6:0,'#dfb9c6'],['Todo late',(x,y)=>{const a=x*1.15,b=-y*1.15+.1,q=a*a+b*b-.45;return q**3-a*a*b**3<0?.9:0},'#ff7a5c']];
+const T=F.map(([t,f,c])=>{let o='';for(let j=0;j<20;j++)for(let i=0;i<30;i++){const v=cl(f((i-14.5)/10,(j-9.5)/10));if(v>.06)o+=`<circle cx="${i*4+2}" cy="${j*4+2}" r="${(v*1.7).toFixed(1)}"/>`}
+return `<figure><img alt="" width="120" height="80" src="data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" fill="${c}">${o}</svg>`)}">${t}</figure>`});
+const n=cl(Math.floor(innerWidth/190),2,6);$('.muro').style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;
+$('.muro').innerHTML=Array.from({length:n},(_,k)=>{const c=T.map((_,i)=>T[(i*(k%2?5:1)+k*2)%6]).join('');return `<div>${c+c}</div>`}).join('')}
+{ // imagen partida en 16
+const svg='url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#c6bad2"/><circle cx="270" cy="150" r="88" fill="#ff7a5c"/><path d="M0 250C90 170 150 210 220 250S350 300 400 220V400H0z" fill="#7b5c95"/><path d="M0 320C80 250 170 300 240 320S360 330 400 290V400H0z" fill="#29232f"/><path d="M96 312V190M96 230l-26-26M96 214l24-28" stroke="#29232f" stroke-width="7" stroke-linecap="round"/><path d="M96 200c-52 0-56-74 0-92 56 18 52 92 0 92z" fill="#1f4d4a"/></svg>')+'")';
+$('.grid').innerHTML=Array.from({length:16},(_,i)=>`<i style='background-image:${svg};background-position:${i%4*33.333}% ${(i>>2)*33.333}%;--x:${((i%4-1.5)*26+rnd()*30-15).toFixed()}vw;--y:${(((i>>2)-1.5)*24+rnd()*30-15).toFixed()}vh;--g:${(rnd()*160-80).toFixed()}deg'></i>`).join('')}
+
+/* motor: cada escena tiene un avance p de 0 a 1 */
+const por={
+ e4:(p,e)=>$$('.lin i',e).forEach((x,i)=>x.style.transform=`translateY(${(1-ez(seg(p,.04+i*.17,.3+i*.17)))*125}%)`),
+ e5:(p,e)=>{const w=$$('.lee span',e);w.forEach((x,i)=>x.style.opacity=mix(.22,1,seg(p*1.12*w.length,i,i+2.5)))},
+ e6:p=>$('#n').textContent=Math.round(17547*ez(seg(p,0,.8))).toLocaleString('en-US'),
+ e9:(p,e)=>{const r=$('.riel',e);r.style.transform=`translate3d(${-ez(seg(p,.04,.96))*Math.max(0,r.scrollWidth-innerWidth)}px,0,0)`},
+ e12:(p,e)=>$('.grid',e).style.setProperty('--e',ez(seg(p,.05,.75)))};
+const esc=$$('[data-s]').map(el=>({el,id:el.parentNode.id,st:el.firstElementChild,p:-1,b:$$('[data-b]',el).map(x=>[x,...x.dataset.b.split(' ').map(Number)])}));
+const P={};let pend=0;
+function avanza(){pend=0;
+ for(const s of esc){const r=s.el.getBoundingClientRect();if(s.p>=0&&(r.top>innerHeight*1.5||r.bottom<-innerHeight*.5))continue;
+  const p=cl(-r.top/Math.max(1,r.height-s.st.offsetHeight));if(p===s.p)continue;s.p=P[s.id]=p;s.el.style.setProperty('--p',p.toFixed(4));
+  for(const [x,a,b] of s.b){const i=a<=0?1:seg(p,a,a+.07),o=b>=1?0:seg(p,b-.07,b);x.style.opacity=x.classList.contains('f')?(a<=0?1:i):Math.min(i,1-o);if(!x.classList.contains('f')&&!x.closest('.pan'))x.style.transform=`translateY(${(1-i)*36-o*36}px)`;x.style.visibility=i<=0||(o>=1&&!x.classList.contains('f'))?'hidden':''}
+  por[s.id]?.(p,s.el)}
+ if(R.classList.contains('mov')){const a=$$('.pila article');a.forEach((x,i)=>{const n=a[i+1];if(n){const d=n.getBoundingClientRect().top-x.offsetHeight*.1;x.style.setProperty('--z',1-.07*(1-cl(d/innerHeight)))}})}
+ for(const l of lienzos)if(l.ve)l.pinta()}
+const pide=()=>{if(!pend)pend=requestAnimationFrame(avanza)};
+$$('.pila article').forEach((x,i)=>x.style.setProperty('--i',i));
+
+/* lienzos: solo existe en memoria el que se ve */
+let T=0,ult=0,raf=0;const lienzos=[];
+class Lienzo{constructor(c,f){this.c=c;this.g=c.getContext('2d');this.f=f;this.ve=false;this.d=f.arma?.()||{};lienzos.push(this);
+  this.io=new IntersectionObserver(e=>{this.ve=e[e.length-1].isIntersecting;if(this.ve){this.mide();gira()}else c.width=c.height=1});this.io.observe(c);
+  this.ro=new ResizeObserver(()=>{if(this.ve)this.mide()});this.ro.observe(c)}
+ mide(){const k=Math.min(devicePixelRatio||1,2);this.w=this.c.clientWidth;this.h=this.c.clientHeight;this.c.width=this.w*k;this.c.height=this.h*k;this.g.setTransform(k,0,0,k,0,0);this.f.mide?.(this);this.pinta()}
+ pinta(){if(this.w)this.f(this.g,this.w,this.h,this.d)}}
+function gira(t){raf=0;if(t){T+=Math.min(50,ult?t-ult:16)/1000;ult=t;for(const l of lienzos)if(l.ve&&!l.f.fijo)l.pinta()}
+ if(!pausa&&!document.hidden&&lienzos.some(l=>l.ve&&!l.f.fijo)){if(!raf)raf=requestAnimationFrame(gira)}else ult=0}
+document.addEventListener('visibilitychange',()=>gira());
+const COL=['#f1eef6','#c6bad2','#ff9d86','#a9c4d6'],puntos=n=>Array.from({length:n},(_,i)=>({u:rnd(),v:(rnd()+rnd()+rnd()-1.5)/1.5,a:rnd(),b:rnd(),r:1+rnd()*1.5,k:i%4}));
+const pocos=innerWidth<700;let dx=-999,dy=-999;
+function cinta(o,w,h){const f=o.k%2?1:-1,x=((o.u+T*.012)%1)*w*1.1-w*.05,z=x/w;return [x,h*(.34+f*.15*Math.sin(z*7+T*.35)+.05*Math.sin(z*13-T*.5))+o.v*h*(.07+.05*Math.sin(z*5+1))]}
+const dib=(g,o,x,y,a=1)=>{g.globalAlpha=a*(.5+o.b*.5);g.fillRect(x,y,o.r,o.r)};
+const portada=(g,w,h,d)=>{g.clearRect(0,0,w,h);for(let k=0;k<4;k++){g.fillStyle=k==2?'#c6bad2':k==3?'#a9c4d6':'#f1eef6';for(let i=k;i<d.p.length;i+=4){const o=d.p[i];let [x,y]=cinta(o,w,h);const ex=x-dx,ey=y-dy,q=Math.hypot(ex,ey);if(q<120&&q>1){const z=(120-q)*.6/q;x+=ex*z;y+=ey*z}dib(g,o,x,y)}}g.globalAlpha=1};
+portada.arma=()=>({p:puntos(pocos?2400:5600)});
+const onda=[z=>Math.sin(z*60)*Math.sin(z*9)*.5,z=>{const q=(z*4)%1;return q<.1?-Math.sin(q*31.4)*1.3:q<.16?.35:0},z=>Math.sin(z*22)*.45,z=>Math.sin(z*8)*.35+Math.sin(z*31)*.1];
+const senales=(g,w,h,d)=>{const p=quieto?1:P.e1||0;g.clearRect(0,0,w,h);for(let k=0;k<4;k++){g.fillStyle=COL[k];for(let i=k;i<d.p.length;i+=4){const o=d.p[i],m=ez(seg(p,.12+o.a*.22,.45+o.a*.3)),[x,y]=cinta(o,w,h),z=(o.u+T*.012)%1;dib(g,o,mix(x,w*(.06+z*.88),m),mix(y,h*(.14+k*.145+onda[k](z+T*.03)*.05)+o.v*2.5,m))}}g.globalAlpha=1};
+senales.arma=portada.arma;
+let palabra=lee('escenas-palabra')||'Hola';
+const estrellas=(g,w,h,d)=>{const p=quieto?1:P.e2||0;g.clearRect(0,0,w,h);for(let k=0;k<4;k++){g.fillStyle=COL[k==2?0:k];for(let i=k;i<d.p.length;i+=4){const o=d.p[i],t=d.m&&d.m[i%d.m.length],m=t&&i%12?ez(seg(p,.05+o.a*.3,.4+o.a*.32)):0,br=.75+.25*Math.sin(T*2+o.a*40);dib(g,o,mix(o.u*w,t?t[0]:0,m)+Math.sin(T*.6+o.b*30)*(1-m)*5,mix(o.b*h,t?t[1]:0,m)+Math.cos(T*.5+o.u*30)*(1-m)*5,br)}}g.globalAlpha=1};
+estrellas.arma=()=>({p:puntos(pocos?3000:5600)});
+estrellas.mide=l=>{const c=document.createElement('canvas'),W=c.width=Math.round(l.w),H=c.height=Math.round(l.h),g=c.getContext('2d',{willReadFrequently:true});let z=H*.5;g.font=`italic 500 ${z}px "Cormorant Garamond",Georgia,serif`;z=Math.min(z,z*W*.84/Math.max(1,g.measureText(palabra).width));g.font=`italic 500 ${z}px "Cormorant Garamond",Georgia,serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(palabra,W/2,H*.42);
+ const q=g.getImageData(0,0,W,H).data,m=[];for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2)if(q[(y*W+x)*4+3]>120)m.push([x,y]);for(let i=m.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[m[i],m[j]]=[m[j],m[i]]}l.d.m=m.length?m:null;c.width=1};
+const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),tono=(L,p)=>{const x=p*(L.length-1),i=Math.min(L.length-2,x|0),a=hex(L[i]),b=hex(L[i+1]);return `rgb(${a.map((v,j)=>Math.round(mix(v,b[j],x-i)))})`};
+const dia=(g,w,h,d)=>{const p=quieto?.72:P.e8||0,s=g.createLinearGradient(0,0,0,h*.8);
+ s.addColorStop(0,tono(['#5b5486','#3f8fc4','#4c4a86','#0b0c20'],p));s.addColorStop(1,tono(['#f6b49a','#bfe3ee','#ff9468','#2b2850'],p));g.fillStyle=s;g.fillRect(0,0,w,h);
+ const n=seg(p,.68,.95);if(n){g.fillStyle='#fff';for(const o of d.p){g.globalAlpha=n*o.b;g.fillRect(o.u*w,o.a*h*.6,o.r*1.4,o.r*1.4)}g.globalAlpha=1}
+ const q=seg(p,0,.8),R0=Math.min(w,h)*.085,sx=w*(.1+q*.8),sy=h*(.68-Math.sin(q*Math.PI)*.4+(q>.9?(q-.9)*1.6:0));g.fillStyle=tono(['#ffe2c0','#fffbe6','#ffd19a','#ff7a5c'],q);g.globalAlpha=.25;g.beginPath();g.arc(sx,sy,R0*1.7,0,7);g.fill();g.globalAlpha=1;g.beginPath();g.arc(sx,sy,R0,0,7);g.fill();
+ if(n){g.fillStyle='#ece8f5';const mx=w*.76,my=h*(.5-n*.24);g.beginPath();g.arc(mx,my,R0*.7,0,7);g.fill()}
+ const cerro=(b,a,f,o,C)=>{g.fillStyle=tono(C,p);g.beginPath();g.moveTo(0,h);for(let x=0;x<=w+8;x+=8)g.lineTo(x,h*(b+a*Math.sin(x/w*f+o)+a*.4*Math.sin(x/w*f*2.3+o)));g.lineTo(w,h);g.fill()};
+ cerro(.66,.05,5,1,['#a58bb0','#8cbccb','#a8688a','#2a2a52']);cerro(.73,.04,6,3,['#7a6d9a','#5fa08e','#7a4a78','#1d1f42']);
+ const k=Math.min(w,h)*.0021,X=w*.3,Y=h*.835;cerro(.82,.02,4,2,['#4c4a70','#3b7a5c','#4a3058','#10122a']);
+ g.save();g.translate(X,Y);g.scale(k,k);g.fillStyle=tono(['#d9b6b0','#fbf3e4','#d98f7a','#1c1b38'],p);g.fillRect(-55,-70,110,80);g.fillStyle=tono(['#7d4a5c','#c4553c','#6b2f48','#0c0c20'],p);g.beginPath();g.moveTo(-70,-68);g.lineTo(0,-122);g.lineTo(70,-68);g.fill();g.fillRect(28,-125,16,40);
+ const L=seg(p,.8,.86);if(L){const a=g.createRadialGradient(-22,-36,4,-22,-36,120);a.addColorStop(0,`rgba(255,205,120,${.55*L})`);a.addColorStop(1,'rgba(255,205,120,0)');g.fillStyle=a;g.fillRect(-150,-160,260,250)}
+ g.fillStyle=L?`rgb(${mix(60,255,L)|0},${mix(60,216,L)|0},${mix(90,140,L)|0})`:tono(['#5d5a80','#7fb4c9','#54406a','#2a2a4a'],p);g.fillRect(-38,-52,32,32);g.fillStyle=tono(['#7d4a5c','#8c4a34','#53263c','#0c0c20'],p);g.fillRect(12,-48,26,58);g.fillRect(-23,-52,2.5,32);g.fillRect(-38,-37,32,2.5);
+ g.translate(150,14);g.fillRect(-5,-60,10,66);g.fillStyle=tono(['#4b5a6a','#2f7d56','#3f3357','#0d1128'],p);g.beginPath();g.ellipse(0,-100,40,58,0,0,7);g.fill();g.restore();
+ cerro(.9,.018,5,0,['#35345a','#2a6148','#33213f','#090a1a'])};
+dia.arma=()=>({p:puntos(160)});dia.fijo=true;
+const TIPO={portada,senales,palabra:estrellas,dia};$$('[data-c]').forEach(c=>new Lienzo(c,TIPO[c.dataset.c]));
+const refresca=()=>lienzos.forEach(l=>{if(l.f===estrellas&&l.ve)l.mide()});document.fonts?.load('italic 500 40px "Cormorant Garamond"').then(refresca).catch(()=>{});
+
+/* controles */
+const inp=$('#palabra');inp.value=palabra;inp.addEventListener('input',()=>{palabra=inp.value.trim()||'Hola';guarda('escenas-palabra',palabra);refresca()});$('.pal').addEventListener('submit',e=>{e.preventDefault();inp.blur()});
+const he=$('.hero');he.addEventListener('pointermove',e=>{const r=he.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top});for(const x of['pointerleave','pointerup','pointercancel'])he.addEventListener(x,()=>dx=dy=-999);
+const lz=$('.luz'),lp=$('p',lz),luz=(x,y)=>{const a=lz.getBoundingClientRect(),b=lp.getBoundingClientRect();lz.style.setProperty('--mx',x-a.left+'px');lz.style.setProperty('--my',y-a.top+'px');lz.style.setProperty('--ox',b.left-a.left+'px');lz.style.setProperty('--oy',b.top-a.top+'px')};
+for(const x of['pointermove','pointerdown'])lz.addEventListener(x,e=>luz(e.clientX,e.clientY));
+const bp=$('#pausa'),pon=()=>{bp.textContent=pausa?'Mover':'Pausar';bp.setAttribute('aria-pressed',pausa);R.classList.toggle('pausa',pausa)};if(quieto)bp.hidden=true;bp.onclick=()=>{pausa=!pausa;pon();gira()};pon();
+let mios;try{mios=new Set(JSON.parse(lee('escenas-gustos')||'[]'))}catch{mios=new Set()}
+const bs=$$('.gus'),lista=()=>bs.filter(b=>mios.has(b.dataset.n)).map(b=>`${b.dataset.n}. ${b.dataset.t}`);
+const ver=()=>{for(const b of bs){const s=mios.has(b.dataset.n);b.setAttribute('aria-pressed',s);b.textContent=s?'En tu lista':'Me gusta'}const l=lista();$('#cta').textContent=l.length;$('#vacia').hidden=l.length>0;$('#copia').hidden=!l.length;$('#ol').innerHTML=l.map(x=>`<li>${x}</li>`).join('')};
+for(const b of bs)b.onclick=()=>{const n=b.dataset.n;mios.has(n)?mios.delete(n):mios.add(n);guarda('escenas-gustos',JSON.stringify([...mios]));$('#aviso').textContent='';ver();pide()};ver();
+$('#copia').onclick=async()=>{try{await navigator.clipboard.writeText('Quiero usar estas escenas:\n'+lista().join('\n'));$('#aviso').textContent='Copiada. Pégala en el chat.'}catch{$('#aviso').textContent='No se pudo copiar. Dime los números en el chat.'}};
+if(R.classList.contains('mov')){addEventListener('scroll',pide,{passive:true});addEventListener('resize',()=>{esc.forEach(s=>s.p=-1);pide()});avanza()}
+}
+</script>
+</body>
+</html>
