@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Nublo, una noche sin señal</title>
+<meta name="claude:search" content="Página de muestra de una cabaña de montaña inventada. Cuenta una noche, del atardecer al amanecer, con fotos a pantalla completa que cambian al bajar. Fondo oscuro, letra clásica delgada y un respiro claro a la mitad.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,300;1,400&family=Inter:wght@400;500&display=swap">
+<style>
+:root{color-scheme:dark;--noche:#07080a;--hueso:#f2f0eb;--gris:#a9aaa8;--claro:#eeecea;--tinta:#20211f;--ciruela:#75607f;--lado:max(6vw,24px);--serif:"Cormorant Garamond",Georgia,serif;--linea:rgb(255 255 255/.2)}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;background:var(--noche)}
+body{background:var(--noche);color:var(--hueso);font:400 clamp(16px,1.15vw,18px)/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:1.04;text-wrap:balance}
+h1,h2{font-size:clamp(44px,4.9vw,78px)}
+h1 span,h2 span{display:block;color:var(--gris)}
+h3{font-size:clamp(42px,4.5vw,70px);font-style:italic;font-weight:300}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a,button{touch-action:manipulation;color:inherit}:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+small,.hora{font-size:13px;letter-spacing:.01em;line-height:1.5}
+.st{position:relative;overflow:hidden}
+.mov .s{height:calc(var(--h)*100svh)}.mov .st{position:sticky;top:0;height:100svh}
+.foto{position:absolute;inset:0}.foto img{object-position:var(--pos,50%) 50%}
+.velo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(7 8 10/.82),rgb(7 8 10/.42) 45%,transparent 72%),linear-gradient(0deg,rgb(7 8 10/.75),transparent 38%,rgb(7 8 10/.3))}
+
+/* 1 cielo */
+nav{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px var(--lado)}
+nav a{text-decoration:none;font-size:14px;padding:12px 0}nav a:first-child{font:400 27px/1 var(--serif)}
+#cielo .st{min-height:100svh}
+#cielo .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--noche),rgb(7 8 10/.12) 45%,rgb(7 8 10/.35))}
+#cielo canvas{position:absolute;inset:0;width:100%;height:100%}
+.centro{position:absolute;inset:auto var(--lado) 11svh;text-align:center;display:grid;gap:20px;justify-items:center}
+.centro p{color:#c9c8c6;max-width:34em;text-wrap:balance}
+html:not(.mov) #dos{display:none}
+
+/* 2 la noche */
+.m{position:relative;min-height:88svh;display:grid;align-items:center}
+.mov .m{position:absolute;inset:0;min-height:0}
+.txt{position:relative;z-index:2;padding:0 var(--lado);max-width:calc(29em + var(--lado));display:grid;gap:22px}
+.txt p:not(.hora){color:#dcdad6;max-width:25em}
+.hora b{font-weight:500;margin-right:12px;font-variant-numeric:tabular-nums}
+.pie{display:none}
+.mov .pie{position:absolute;z-index:4;inset:auto var(--lado) 0;display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid var(--linea);padding:10px 0 max(18px,env(safe-area-inset-bottom))}
+.pie div{display:flex;gap:22px}
+.pie button{all:unset;cursor:pointer;min-height:44px;display:grid;align-items:center;font-size:13px;color:#b3b2b0;font-variant-numeric:tabular-nums;border-bottom:1px solid transparent;transition:color .3s}
+.pie button:focus-visible{outline:2px solid;outline-offset:4px}
+.pie [aria-current=true]{color:#fff;border-color:#fff}
+.hilo{position:absolute;left:0;top:-1px;height:1px;width:100%;background:#fff;transform:scaleX(var(--p,0));transform-origin:0 0}
+
+@media(min-width:761px){.lado{background:#050506}.lado img{position:absolute;left:var(--x);width:calc(100% - var(--x));-webkit-mask:linear-gradient(90deg,transparent,#000 34%);mask:linear-gradient(90deg,transparent,#000 34%)}}
+
+/* 3 de día */
+.dia{background:var(--claro);color:var(--tinta);padding:19svh var(--lado) 15svh}
+.dia h2 span{color:var(--ciruela)}
+.dia>*{max-width:1240px;margin-inline:auto}
+.duo{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(20px,5vw,88px);margin-top:9svh;align-items:end}
+.duo figure{border-radius:22px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 40px 80px -30px rgb(40 30 50/.45)}
+dl{display:grid}dl div{border-top:1px solid #c9c5c6;padding:20px 0}dl div:last-child{border-bottom:1px solid #c9c5c6}
+dt{font:400 27px/1.2 var(--serif)}dd{color:#5d5c5b;font-size:16px;margin-top:4px}
+
+/* 4 alba */
+#alba{background:var(--claro)}
+#alba .st{min-height:100svh}
+#alba .foto{clip-path:inset(calc(var(--c,0)*24%) calc(var(--c,0)*var(--w,29%)) round calc(var(--c,0)*22px))}
+#alba .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgb(7 8 10/.88),rgb(7 8 10/.25) 45%,transparent 70%)}
+#alba .txt{position:absolute;bottom:13svh;left:0}
+
+/* 5 cierre */
+.fin{padding:20svh var(--lado) 7svh;text-align:center;display:grid;justify-items:center;gap:24px}
+.fin>p{color:#c9c8c6;max-width:30em}
+.boton{display:inline-block;background:var(--hueso);color:#111;text-decoration:none;font-weight:500;padding:15px 28px;border-radius:14px;margin-top:8px;transition:transform .2s}
+.boton:active{transform:scale(.97)}
+footer{width:100%;border-top:1px solid var(--linea);margin-top:13svh;padding-top:22px;text-align:left;color:#a3a3a1}
+footer a{text-underline-offset:3px}
+@media(max-width:760px){
+ .velo::after{background:linear-gradient(0deg,rgb(7 8 10/.95) 8%,rgb(7 8 10/.72) 42%,transparent 74%)}
+ .m{align-items:end}.txt{padding-bottom:17svh;gap:16px}#alba .txt{bottom:0}
+ .foto img{object-position:var(--posm,50%) 50%}
+ .duo{grid-template-columns:1fr}#alba{--w:9%}.pie small{display:none}.pie div{width:100%;justify-content:space-between}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="s" id="cielo" data-s style="--h:2.3"><div class="st">
+ <div class="foto"><img src="fotos/cielo.jpg" alt="Montaña bajo un cielo rosado lleno de estrellas"></div>
+ <canvas aria-hidden="true"></canvas>
+ <nav><a href="#cielo">Nublo</a><a href="#venir">Venir una noche</a></nav>
+ <div class="centro" data-b="0 .36"><h1>Aquí no hay señal. <span>Hay cielo.</span></h1><p>Una cabaña en la montaña para pasar una noche completa, de las que ya no tenemos.</p></div>
+ <div class="centro" id="dos" data-b=".62 1"><h2>Una casa. <span>Una noche.</span></h2></div>
+</div></section>
+
+<section class="s" id="noche" data-s style="--h:4.6"><div class="st">
+ <article class="m"><div class="foto velo" style="--posm:62%"><img src="fotos/tarde.jpg" alt="Dunas al anochecer con la última luz en el horizonte"></div>
+  <div class="txt" data-b="0 .22"><p class="hora"><b>18:50</b>Último sol</p><h3>Llegas cuando todavía se ve.</h3><p>El camino termina antes que la luz. Dejas el coche, y con él casi todo lo demás.</p></div></article>
+ <article class="m"><div class="foto velo lado" style="--posm:36%;--x:27%"><img src="fotos/estufa.jpg" alt="Estufa de leña encendida junto a una tetera de porcelana y un sillón"></div>
+  <div class="txt" data-b=".27 .48"><p class="hora"><b>20:30</b>La estufa</p><h3>Alguien ya prendió la lumbre.</h3><p>Hay té, un sillón vencido y leña para toda la noche. La conversación llega sola.</p></div></article>
+ <article class="m"><div class="foto velo lado" style="--posm:66%;--x:24%"><img src="fotos/farol.jpg" alt="Dos faroles encendidos en la oscuridad"></div>
+  <div class="txt" data-b=".53 .73"><p class="hora"><b>23:10</b>El farol</p><h3>Se apaga todo menos esto.</h3><p>Una sola luz en el corredor, para que encuentres la puerta cuando quieras volver.</p></div></article>
+ <article class="m"><div class="foto velo" style="--posm:57%"><img src="fotos/estrellas.jpg" alt="La vía láctea sobre un valle oscuro"></div>
+  <div class="txt" data-b=".78 1"><p class="hora"><b>01:40</b>Afuera</p><h3>Y entonces volteas.</h3><p>No hay nada que hacer aquí. Ese es el plan.</p></div></article>
+ <div class="pie"><i class="hilo"></i><small>Una noche en Nublo</small><div role="group" aria-label="Momentos de la noche"></div></div>
+</div></section>
+
+<section class="dia"><h2>Poca cosa. <span>La necesaria.</span></h2>
+ <div class="duo"><figure><img src="fotos/vela.jpg" alt="Vela dentro de un vaso de vidrio grueso" ></figure>
+ <dl><div><dt>Una sola cabaña</dt><dd>Nadie más en la montaña esa noche.</dd></div><div><dt>Sin wifi</dt><dd>Así la pensamos.</dd></div><div><dt>Cena y desayuno</dt><dd>Llegan calientes y sin horario.</dd></div></dl></div>
+</section>
+
+<section class="s" id="alba" data-s style="--h:2.2"><div class="st"><div class="foto" style="--posm:58%"><img src="fotos/alba.jpg" alt="Volcán entre la neblina al amanecer"></div>
+ <div class="txt" data-b=".55 1"><p class="hora"><b>06:20</b>Amanece</p><h3>El día te encuentra descansado.</h3></div></div></section>
+
+<section class="fin" id="venir"><h2>Quédate una noche. <span>Una completa.</span></h2><p>Ven con alguien, o ven a estar contigo.</p><a class="boton" href="#noche">Vivirla otra vez</a>
+<footer><small>Nublo es una marca inventada para esta muestra. Fotos editadas en color y tamaño, con licencia <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>: <a href="https://www.flickr.com/photos/dave_see/15558667478">dave.see</a>, <a href="https://www.flickr.com/photos/kjmagnuson/15305809424">Kyle Magnuson</a>, <a href="https://www.flickr.com/photos/oldrebel/8514105181">Donald Lee Pardue</a>, <a href="https://www.flickr.com/photos/yakinik/6069139961">Hajime Nagahata</a>, <a href="https://www.flickr.com/photos/rage_cage/21750247773">Chris McInnis</a>, <a href="https://www.flickr.com/photos/23925401@N06/7794455028">Kanijoman</a> y <a href="https://www.flickr.com/photos/borderlys/4985993303">Lisa Cyr</a>.</small></footer></section>
+</main>
+<script>
+{
+const R=document.documentElement,$=q=>document.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)];
+const cl=n=>Math.min(1,Math.max(0,n)),seg=(p,a,b)=>cl((p-a)/(b-a)),ez=t=>t*t*(3-2*t);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ R.classList.add('mov');
+ // cielo: las estrellas bajan y dibujan la cabaña
+ const cv=$('canvas'),cx=cv.getContext('2d');let W,H,P=[];
+ const L=[[-1,0,0,-1.25,5],[1,0,0,-1.25,5],[-1.18,.2,-1,0,1],[1.18,.2,1,0,1],[-.74,0,-.74,.62,2],[.74,0,.74,.62,2],[-1.7,.62,1.7,.62,4],[-.2,-.62,.2,-.62,1],[-.2,-.26,.2,-.26,1],[-.2,-.62,-.2,-.26,1],[.2,-.62,.2,-.26,1],[.45,-.7,.45,-1.12,1],[.6,-.5,.6,-1.12,1],[.45,-1.12,.6,-1.12,.5]];
+ const T=L.reduce((a,l)=>a+l[4],0);
+ const arma=()=>{const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647,g=()=>(r()+r()+r()-1.5)/1.5,n=W<760?1500:3400,k=Math.min(W*.24,H*.23);
+  P=Array.from({length:n},(_,i)=>{let q=r()*T,l=L[0];for(l of L){q-=l[4];if(q<0)break}
+   const t=r(),v=i%7==0,x=v?r()*.36-.18:l[0]+(l[2]-l[0])*t,y=v?-.6+r()*.32:l[1]+(l[3]-l[1])*t;
+   return{ax:r()*W,ay:Math.pow(r(),1.3)*H*.82,bx:W/2+x*k+g()*k*.022,by:H*.45+y*k+g()*k*.022,z:.5+r()*r()*1.4,o:.25+r()*.75,e:r()*.35,v,h:i%3==0}})};
+ const cielo=p=>{const q=seg(p,.14,.66);cx.clearRect(0,0,W,H);
+  for(const a of P){const t=a.h?0:ez(seg(q,a.e,a.e+.65)),c=Math.sin(t*Math.PI)*W*.05*(a.o-.6);
+   cx.globalAlpha=a.o*(a.h?.55*(1-q*.6):.35+.65*t+.15*t);cx.fillStyle=a.v&&t>.5?'#ffd9a0':'#f4efea';
+   const x=a.ax+(a.bx-a.ax)*t+c,y=a.ay+(a.by-a.ay)*t;const z=a.z*(1+.45*t);cx.fillRect(x,y,z,z);}
+  const u=seg(p,.5,.72),k=Math.min(W*.24,H*.23),Y=H*.45-.44*k,g=cx.createRadialGradient(W/2,Y,0,W/2,Y,k*.8);g.addColorStop(0,'rgb(255 190 110/.5)');g.addColorStop(.25,'rgb(255 170 90/.16)');g.addColorStop(1,'rgb(255 160 80/0)');cx.globalAlpha=u;cx.fillStyle=g;cx.fillRect(W/2-k,Y-k,2*k,2*k)
+  $('#cielo .foto').style.cssText=`opacity:${1-.72*ez(seg(p,.2,.6))};transform:scale(${1+p*.08})`};
+ // noche: una foto se funde en la siguiente; el texto nunca se encima
+ const F=$$('.m .foto'),cor=[0,.24,.5,.75],cen=[.04,.36,.62,.95],pie=$('.pie div');
+ pie.innerHTML=$$('.m .hora b').map(b=>`<button type="button">${b.textContent}</button>`).join('');
+ const B=$$('button',pie),por={cielo,
+  noche:p=>{let k=0;F.forEach((f,i)=>{const o=i?seg(p,cor[i]-.025,cor[i]+.035):1;if(o>=.5)k=i;f.style.opacity=o;f.style.visibility=o?'':'hidden';f.firstElementChild.style.transform=`scale(${1.1-.1*seg(p,cor[i]-.03,cor[i]+.3)})`});
+   B.forEach((b,i)=>b.setAttribute('aria-current',i==k))},
+  alba:(p,e)=>e.style.setProperty('--c',(1-ez(seg(p,0,.55))).toFixed(4))};
+ B.forEach((b,i)=>b.onclick=()=>{const e=$('#noche');scrollTo({top:e.offsetTop+(e.offsetHeight-innerHeight)*cen[i],behavior:'smooth'})});
+ const esc=$$('[data-s]').map(el=>({el,st:el.firstElementChild,p:-1,b:$$('[data-b]',el).map(x=>[x,...x.dataset.b.split(' ').map(Number)])}));
+ let pend=0,an=0;
+ const avanza=()=>{pend=0;for(const s of esc){const r=s.el.getBoundingClientRect(),p=cl(-r.top/Math.max(1,r.height-s.st.offsetHeight));if(p===s.p)continue;s.p=p;s.el.style.setProperty('--p',p.toFixed(4));
+  for(const[x,a,b]of s.b){const i=a<=0?1:seg(p,a,a+.05),o=b>=1?0:seg(p,b-.05,b);x.style.opacity=Math.min(i,1-o);x.style.transform=`translateY(${(1-i)*26-o*26}px)`;x.style.visibility=i<=0||o>=1?'hidden':''}
+  por[s.el.id]?.(p,s.el)}};
+ const mide=()=>{if(innerWidth!==an){an=innerWidth;arma()}esc.forEach(s=>s.p=-1);avanza()};
+ addEventListener('scroll',()=>{pend=pend||requestAnimationFrame(avanza)},{passive:true});addEventListener('resize',mide);mide();
+}
+}
+</script>
+</body>
+</html>
