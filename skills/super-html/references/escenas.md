@@ -1,4 +1,6 @@
-# Catálogo de escenas
+# Efectos básicos que ya tienen código
+
+Son ladrillos, no ideas. Andrés vio estos efectos y una página armada solo con ellos se le hizo básica. Úsalos de apoyo; la pieza central sale de `tecnicas.md`, `3d.md` o `recorrido.md`.
 
 El código funciona en `assets/efectos.html`. Busca el `id`, y en el script la misma clave dentro de `por` o el nombre del lienzo. Copia el efecto, no sus colores ni su letra.
 
@@ -42,6 +44,6 @@ De 2,400 puntos en celular a 5,600 en computadora. Usa cuadritos (`fillRect`), n
 
 - Un `overflow:hidden` en un contenedor padre rompe `sticky`.
 - La barra fija de abajo tapa títulos: deja 12svh libres.
-- Dos frases encimadas que llegan a medio desvanecer se leen mal; mueve una mientras sale la otra.
+- Dos frases encimadas a medio desvanecer se leen mal: la vieja sale completa antes de que entre la nueva.
 - La animación debe terminar antes de `p=1`, para que haya un respiro.
 - En celular el texto y el objeto van uno sobre otro, no lado a lado.

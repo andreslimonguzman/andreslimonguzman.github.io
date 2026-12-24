@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nublo, una lámpara para quedarse</title>
+<meta name="description" content="Página de muestra: una lámpara de mesa que acompaña una noche completa, del atardecer al amanecer.">
+<meta name="theme-color" content="#0b0f16">
+<style>
+/*LETRAS*/
+:root{
+  --noche:#0b0f16;--crema:#f0e6d6;--crema-suave:#cfc4b3;--papel:#e4dac8;--tinta:#29231c;--tinta-suave:#62574a;--laton:#d9a765;--trazo:#6d5a43;
+  --titulo:"Newsreader Variable",Georgia,serif;--texto:"Hanken Grotesk Variable",system-ui,sans-serif;
+  --lado:clamp(20px,5vw,84px);--sale:cubic-bezier(.16,1,.3,1)
+}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:clip}
+html{background:var(--noche);-webkit-text-size-adjust:100%}
+body{color:var(--crema);font:400 17px/1.5 var(--texto);-webkit-font-smoothing:antialiased}
+#foro,#respaldo{position:fixed;left:0;top:0;width:100%;height:100lvh;display:block}
+#respaldo{object-fit:cover;object-position:62% 50%;z-index:-1}
+.solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+a,button{color:inherit;font:inherit}
+:focus-visible{outline:2px solid var(--laton);outline-offset:4px;border-radius:4px}
+
+.barra{position:fixed;z-index:5;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 14px) var(--lado) 14px;transition:color .5s}
+.barra.oscura{color:var(--tinta)}
+.hora{font:300 26px/1 var(--titulo);font-variant-numeric:tabular-nums lining-nums}
+.barra a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:15px;border-bottom:1px solid transparent}
+@media(hover:hover){.barra a:hover{text-decoration:underline;text-underline-offset:6px}}
+
+main{position:relative;z-index:2}
+.esc{position:relative;height:calc(var(--h)*100svh)}
+.pega{position:sticky;top:0;height:100svh;overflow:clip}
+.txt{position:absolute;left:var(--lado);opacity:0;will-change:opacity,transform}
+.grande{font:300 clamp(46px,7.2vw,124px)/.98 var(--titulo);letter-spacing:-.025em;text-wrap:balance}
+.chico{font-size:17px;line-height:1.5;color:var(--crema-suave);max-width:34ch;margin-top:20px;text-wrap:pretty}
+
+.portada{left:var(--lado);right:var(--lado);bottom:calc(env(safe-area-inset-bottom) + 34px);display:flex;align-items:flex-end;justify-content:space-between;gap:28px;opacity:1}
+.portada p{font:300 clamp(24px,2.3vw,36px)/1.18 var(--titulo);max-width:19ch;letter-spacing:-.01em}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:26px;background:var(--crema);color:var(--tinta);border:0;text-decoration:none;font-weight:500;font-size:16px;cursor:pointer;white-space:nowrap;transition:background .25s,transform .25s var(--sale)}
+.boton:active{transform:scale(.97)}
+@media(hover:hover){.boton:hover{background:var(--laton)!important;color:var(--tinta)!important}}
+
+.a-izq{top:17svh;max-width:min(56vw,860px)}
+.a-der{left:43vw;right:var(--lado);top:15svh}
+.control{position:absolute;left:var(--lado);bottom:calc(env(safe-area-inset-bottom) + 9svh);width:min(40vw,460px);opacity:0}
+.control label{display:flex;justify-content:space-between;font-size:15px;color:var(--crema-suave)}
+.control output{color:var(--crema)}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:52px;background:none;cursor:grab;touch-action:pan-y;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--laton) var(--v,40%),color-mix(in srgb,var(--crema) 28%,transparent) var(--v,40%))}
+input[type=range]::-moz-range-track{height:2px;background:color-mix(in srgb,var(--crema) 28%,transparent)}
+input[type=range]::-moz-range-progress{height:2px;background:var(--laton)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-16px;border-radius:50%;background:var(--crema);border:0;box-shadow:0 0 calc(var(--b,.4)*60px) var(--laton)}
+input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:var(--crema);border:0}
+
+/* papel */
+.papel{color:var(--tinta)}
+#capa{position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:1;pointer-events:none;color:var(--tinta)}
+#partes{position:absolute;inset:0;width:100%;height:100%}
+.plano{position:absolute;top:0;height:100svh;left:50%;width:50%}
+.plano svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.plano path,.plano line{fill:none;stroke:var(--trazo);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.plano .cota{stroke-width:.8}
+.plano text{fill:var(--tinta);font:400 14px var(--texto)}
+.pieza{position:absolute;left:0;top:0;opacity:0;font-size:15px;line-height:1.35;white-space:nowrap}
+.pieza b{display:block;font:400 23px/1.15 var(--titulo)}
+.pieza span{color:var(--tinta-suave)}
+.pieza::before{content:"";position:absolute;right:calc(100% + 10px);top:14px;width:var(--guia,40px);height:1px;background:var(--trazo)}
+.papel .chico{color:var(--tinta-suave)}
+.papel .txt{top:19svh;max-width:38vw}
+.papel .grande{font-size:clamp(44px,6vw,104px)}
+
+.tinta{color:var(--tinta)}
+.fin .boton{background:var(--tinta);color:var(--crema)}
+.fin{left:var(--lado);bottom:calc(env(safe-area-inset-bottom) + 34px);right:var(--lado);display:flex;justify-content:flex-end}
+footer{position:relative;z-index:3;background:var(--noche);color:var(--crema-suave);padding:44px var(--lado) calc(env(safe-area-inset-bottom) + 44px);font-size:15px}
+footer p{max-width:62ch}
+dialog{margin:auto;width:min(440px,calc(100vw - 40px));border:0;border-radius:20px;padding:32px;background:var(--papel);color:var(--tinta)}
+dialog h2{font:300 34px/1.08 var(--titulo);letter-spacing:-.015em}
+dialog p{margin:14px 0 24px;color:var(--tinta-suave)}
+dialog .boton{background:var(--tinta);color:var(--crema);width:100%}
+dialog::backdrop{background:color-mix(in srgb,var(--noche) 72%,transparent)}
+
+@media(max-aspect-ratio:4/5){
+  .grande{font-size:clamp(46px,14.2vw,92px)}
+  .a-izq,.a-der{left:var(--lado);right:var(--lado);max-width:none;top:13svh}
+  .chico{margin-top:16px;max-width:30ch}
+  .portada{flex-direction:column;align-items:stretch;gap:20px;bottom:calc(env(safe-area-inset-bottom) + 26px)}
+  .portada p{font-size:27px;max-width:17ch}
+  .tinta{top:20svh}
+  .control{width:auto;right:var(--lado);bottom:calc(env(safe-area-inset-bottom) + 6svh)}
+  .plano{left:0;width:100%;top:25svh;height:75svh}
+  .papel .txt{top:11svh;max-width:none;right:var(--lado)}
+  .papel .grande{font-size:clamp(38px,11.4vw,72px)}
+  .papel .chico{display:none}
+  .pieza b{font-size:20px}.pieza{font-size:14px}
+  .fin{flex-direction:column;align-items:stretch;gap:20px;bottom:calc(env(safe-area-inset-bottom) + 26px)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.txt{transform:none!important}}
+</style>
+<noscript><style>#foro{display:none}.esc{height:auto;min-height:100svh}.pega{position:relative;height:auto;padding:22svh 0}.txt,.control{position:static;opacity:1;padding:16px var(--lado)}.control,#capa{display:none}</style></noscript>
+</head>
+<body>
+<img id="respaldo" alt="" src="RESPALDO">
+<canvas id="foro" aria-hidden="true"></canvas>
+<div id="capa"><canvas id="partes" role="img" aria-label="La lámpara desarmada en seis piezas: remate, pantalla, foco, portalámpara, tallo y base"></canvas>
+<div class="plano" id="plano"><svg aria-hidden="true"></svg><div id="rotulos"></div></div></div>
+<header class="barra"><span class="hora" id="hora" aria-hidden="true">19:40</span><a href="#piezas">Ver las piezas</a></header>
+<main>
+  <section class="esc" id="inicio" style="--h:4.4"><div class="pega">
+    <h1 class="solo-lector">Nublo, lámpara de mesa</h1>
+    <div class="txt portada" data-b="-1 .1"><p>La noche empieza cuando la prendes.</p><a class="boton" href="#luz">Prenderla yo</a></div>
+    <div class="txt a-izq" data-b=".3 .58"><h2 class="grande">Afuera se va el sol.</h2><p class="chico">Una lámpara de latón y vidrio opalino, para la mesa que se queda despierta.</p></div>
+    <div class="txt a-izq" data-b=".66 .92"><h2 class="grande">Aquí se queda la luz.</h2></div>
+  </div></section>
+  <section class="esc" id="vaso" style="--h:2.5"><div class="pega">
+    <div class="txt a-der" data-b="-.08 .92"><h2 class="grande">Nadie quiere irse primero.</h2></div>
+  </div></section>
+  <section class="esc" id="luz" style="--h:3"><div class="pega">
+    <div class="txt a-izq" data-b=".02 .78"><h2 class="grande">Muévela.</h2><p class="chico">Baja la luz para platicar. Súbela para leer.</p></div>
+    <div class="control" data-b=".02 .78"><label for="dim"><span>Intensidad</span><output id="val">40 %</output></label><input id="dim" type="range" min="4" max="100" value="40"></div>
+  </div></section>
+  <section class="esc papel" id="piezas" style="--h:5"><div class="pega">
+    <div class="txt" data-b="-.14 .33"><h2 class="grande">Primero fue una línea.</h2><p class="chico">Treinta y un centímetros de alto. Cabe entre el libro y el vaso.</p></div>
+    <div class="txt" data-b=".41 .84"><h2 class="grande">Seis piezas.</h2><p class="chico">Todas se separan. Si una se rompe, se cambia esa.</p></div>
+  </div></section>
+  <section class="esc" id="manana" style="--h:2.6"><div class="pega">
+    <div class="txt a-izq tinta" data-b=".22 2"><h2 class="grande">Y en la mañana, la&nbsp;apagas.</h2></div>
+    <div class="txt fin" data-b=".42 2"><button class="boton" id="quiero">Quiero una</button></div>
+  </div></section>
+</main>
+<footer><p>Página de muestra. Nublo es una marca inventada. Las imágenes se modelaron en 3D para esta página; no son fotos.</p></footer>
+<dialog id="aviso" aria-labelledby="av"><h2 id="av">Aquí iría tu liga</h2><p>Esta lámpara no está a la venta. En una página real, este botón abre tu WhatsApp, tu tienda o tu correo.</p><form method="dialog"><button class="boton">Entendido</button></form></dialog>
+<script>
+const IMG=/*IMAGENES*/{};
+const ESC=/*ESCALAS*/{};
+/*MOTOR*/
+</script>
+</body>
+</html>
