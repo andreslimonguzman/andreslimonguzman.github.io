@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#d8557c">
+<title>Nivel, taller de elevadores</title><meta name="claude:search" content="Página de ejemplo de Nivel, un taller de elevadores inventado. Al bajar, la reja se abre, el edificio se arma piso por piso en 3D, la máquina se desarma y al final anochece. Se puede arrastrar la reja y subir la cabina con una manija."><meta name="description" content="Revisión y reparación de elevadores en edificios viejos.">
+<style>
+@font-face{font-family:Bodoni;src:url(data:font/woff2;base64,@@BN@@) format("woff2");font-weight:400 900;font-display:block}
+@font-face{font-family:Bodoni;src:url(data:font/woff2;base64,@@BI@@) format("woff2");font-weight:400 900;font-style:italic;font-display:block}
+@font-face{font-family:Hanken;src:url(data:font/woff2;base64,@@HK@@) format("woff2");font-weight:100 900;font-display:block}
+:root{--cielo:#8ccbc2;--tinta:#2c1530;--crema:#fff3df;--ocre:#f3b63f;--rojo:#c92f25;--letra:Bodoni,"Bodoni 72",Didot,serif;--sans:Hanken,system-ui,sans-serif;--m:clamp(20px,4.6vw,76px)}
+*{box-sizing:border-box;margin:0}html,body{overflow-x:clip}html{background:var(--cielo);-webkit-text-size-adjust:100%}
+body{font:450 17px/1.5 var(--sans);color:var(--tinta);-webkit-tap-highlight-color:transparent}
+#lienzo{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;opacity:0;transition:opacity .5s;touch-action:pan-y}.lista #lienzo{opacity:1}
+main{position:relative;height:1460vh;height:1460svh;touch-action:pan-y;pointer-events:none}
+h1,h2{font-family:var(--letra);font-weight:480;letter-spacing:-.022em;line-height:.98;text-wrap:balance}h1 i,h2 i{font-weight:440}
+.cab{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:max(14px,env(safe-area-inset-top)) var(--m) 0;height:calc(70px + env(safe-area-inset-top));transition:color .4s;pointer-events:none}
+.cab>*{pointer-events:auto}.marca{font:500 30px/1 var(--letra);letter-spacing:-.02em;color:inherit;text-decoration:none}
+#arriba{display:flex;align-items:center;height:46px;padding:0 20px;border-radius:23px;background:var(--tinta);color:var(--crema);font-weight:600;font-size:16px;text-decoration:none;transition:background .4s,color .4s}
+.noche .cab{color:var(--crema)}.noche #arriba{background:var(--crema);color:var(--tinta)}
+.lista:not(.noche) .cab{color:var(--tinta)}
+#reloj{position:absolute;left:50%;margin-left:-43px;top:calc(14px + env(safe-area-inset-top));width:86px;opacity:0;pointer-events:none}#aguja{transform-origin:50px 50px}
+.t{position:fixed;z-index:3;left:var(--m);width:min(41vw,600px);top:50%;pointer-events:none}.t>div{transform:translateY(-50%)}
+.t h1{font-size:clamp(52px,7.1vw,124px);color:var(--crema)}.t h2{font-size:clamp(46px,5.9vw,104px)}.t p{margin-top:22px;max-width:23em;font-size:18px}
+.t.hero p{color:var(--crema);font-weight:550;margin-top:max(40px,4.4vw)}
+.cae{display:inline-block;transform-origin:0 50%}.con3d.lista .hero .cae{animation:cae 1.1s 2.2s cubic-bezier(.5,0,.75,0) both}
+@keyframes cae{0%{transform:none}62%{transform:translateY(.3em) rotate(5.5deg)}78%{transform:translateY(.24em) rotate(3.6deg)}100%{transform:translateY(.27em) rotate(4.4deg)}}
+.sube{display:inline-block;transform-origin:0 50%;transform:translateY(.27em) rotate(4.4deg);transition:transform .8s cubic-bezier(.3,0,.1,1)}.ras .sube{transform:none}
+.noche .fin{color:var(--crema)}
+.btn{pointer-events:auto;margin-top:28px;display:inline-flex;align-items:center;gap:14px;height:64px;padding:0 30px 0 10px;border:0;border-radius:32px;background:var(--ocre);color:var(--tinta);font:650 18px var(--sans);cursor:pointer}
+.btn span{width:46px;height:46px;border-radius:50%;background:var(--crema);border:4px solid var(--tinta);display:grid;place-items:center}.btn span:after{content:"";border:8px solid transparent;border-bottom:12px solid var(--rojo);margin-top:-9px}.btn:active{transform:scale(.97)}
+#aviso{min-height:3em;font-size:16px}.nota{font-size:14px!important;margin-top:4px!important}
+.riel{pointer-events:auto;position:relative;margin-top:26px;width:92px;height:164px;border-radius:46px;border:3px solid var(--tinta)}.riel:before{content:"";position:absolute;left:-14px;right:-14px;top:37px;border-top:3px solid var(--rojo)}
+#palanca{position:absolute;left:8px;bottom:8px;width:70px;height:58px;border-radius:29px;border:0;background:var(--tinta);touch-action:none;cursor:grab;display:grid;place-items:center}#palanca:before,#palanca:after{content:"";border:9px solid transparent;border-bottom:12px solid var(--ocre);margin-top:-8px}#palanca:after{display:none}
+.manija{display:flex;gap:26px;align-items:center}.manija p{margin-top:26px;font-size:18px;max-width:11em}
+.e{position:fixed;z-index:4;left:0;top:0;visibility:hidden;pointer-events:none}.e span{position:absolute;bottom:10px;left:0;transform:translateX(-50%);background:var(--tinta);color:var(--crema);font:500 25px/1 var(--letra);padding:9px 14px 11px;border-radius:4px;white-space:nowrap}.e:before{content:"";position:absolute;width:2px;height:12px;left:-1px;bottom:0;background:var(--tinta)}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:4px}.noche :focus-visible{outline-color:var(--crema)}
+#bloque{display:none}.foto{display:none}
+@media (max-aspect-ratio:85/100){
+#bloque{display:block;position:fixed;z-index:2;left:0;right:0;bottom:0;height:5px;top:100lvh;bottom:auto;background:var(--tinta)}.noche #bloque{background:var(--ocre)}
+.t{width:auto;right:var(--m);top:auto;bottom:0;height:36svh;padding-top:22px}.t>div{transform:none}
+.t h2{font-size:clamp(38px,11.4vw,62px);line-height:1.04}.t p{font-size:17px;margin-top:12px;line-height:1.42}
+.t.hero{top:calc(82px + env(safe-area-inset-top));bottom:auto;height:auto;padding:0}.t h1{font-size:clamp(46px,13.6vw,84px)}.t.hero p{position:fixed;left:0;right:0;bottom:0;margin:0;padding:16px var(--m) calc(18px + env(safe-area-inset-bottom));background:rgb(44 21 48/.99);max-width:none}.cab:before{content:"";position:absolute;z-index:-1;inset:0;background:var(--cielo);opacity:0;transition:opacity .35s}.dentro .cab:before{opacity:.99}
+.btn{margin-top:16px;height:60px}#aviso{min-height:0;font-size:15px;margin-top:10px}.nota{font-size:13px!important}
+.manija{position:absolute;right:0;top:20px}.manija p{display:none}.riel{margin:0;height:158px;width:86px}.riel:before{left:-8px;right:-8px}#palanca{left:5px;bottom:5px}.conpal h2{padding-right:104px}.conpal>div>p{padding-right:110px}
+.e span{font-size:20px;padding:7px 10px 9px}#reloj{width:70px;margin-left:-35px;left:44%}.cab{height:calc(66px + env(safe-area-inset-top))}#arriba{padding:0 16px;font-size:15px}}
+@media (max-aspect-ratio:85/100) and (max-height:700px){.t h1{font-size:38px}.t.hero{top:calc(72px + env(safe-area-inset-top))}.t h2{font-size:36px}.t p{font-size:16px}.t{padding-top:16px}.nota{display:none}}
+@media (min-aspect-ratio:85/100) and (max-height:560px){.t h1{font-size:13vh}.t h2{font-size:11.5vh}.t p{font-size:16px;margin-top:12px}.btn{height:52px;margin-top:14px}}
+@media (prefers-reduced-motion:reduce){.con3d.lista .hero .cae{animation:none;transform:translateY(.27em) rotate(4.4deg)}*{transition:none!important}}
+html:not(.con3d) main{height:auto;pointer-events:auto;padding:90px var(--m) 60px}html:not(.con3d) .t{position:static;width:auto;height:auto;padding:0 0 56px;transform:none;visibility:visible}html:not(.con3d) .t>div{transform:none}html:not(.con3d) .t h1,html:not(.con3d) .t.hero p{color:inherit;position:static;background:none;padding:0}html:not(.con3d) :is(#lienzo,#bloque,.e,.manija,#reloj){display:none}html:not(.con3d) .foto{display:block;width:min(100%,420px);margin:0 0 48px}html:not(.con3d) .sube{transform:none}
+</style></head><body>
+<canvas id="lienzo" aria-hidden="true"></canvas>
+<header class="cab"><a class="marca" href="#">Nivel</a>
+<svg id="reloj" viewBox="0 0 100 56" aria-hidden="true"><path d="M4 50a46 46 0 0 1 92 0z" fill="#fff3df" stroke="#2c1530" stroke-width="4"/><g stroke="#2c1530" stroke-width="2.5"><path d="M50 9v7M29.500 14.500l3.500 6M70.500 14.500l-3.500 6M14.500 29.500l6 3.500M85.500 29.500l-6 3.500"/></g><g id="aguja"><path d="M50 52V15" stroke="#c92f25" stroke-width="4" stroke-linecap="round"/></g><circle cx="50" cy="50" r="5" fill="#2c1530"/></svg>
+<a id="arriba" href="#final">Pide una revisión</a></header>
+<div id="bloque" aria-hidden="true"></div>
+<main>
+<section class="t hero" data-a="-1" data-b=".72"><div><h1>Tu elevador ya te está <i class="cae">avisando.</i></h1><p>Reparamos elevadores en edificios viejos. Abre la reja y súbete.</p></div></section>
+<img class="foto" alt="Un edificio de colores visto por dentro, con su elevador al costado" src="data:image/webp;base64,@@FOTO@@">
+<section class="t" data-a="1.75" data-b="2.95"><div><h2>Seis pisos, <i>una sola caja.</i></h2><p>Todos los días sube y baja la vida entera del edificio.</p></div></section>
+<section class="t" data-a="3.35" data-b="4.4"><div><h2>Primero <i>se tarda.</i></h2><p>Aprietas el botón y lo piensa antes de moverse.</p></div></section>
+<section class="t" data-a="4.55" data-b="5.5"><div><h2>Luego da <i>brincos.</i></h2><p>Jala, frena y parpadea la luz. No es su carácter.</p></div></section>
+<section class="t" data-a="5.8" data-b="6.95"><div><h2>Y un día queda <i>abajo del piso.</i></h2><p>Ese escalón no estaba ahí. Con él se tropieza cualquiera.</p></div></section>
+<section class="t" data-a="7.5" data-b="9.3"><div><h2>La falla casi nunca <i>está adentro.</i></h2><p>Está arriba, en el cuarto que nadie visita. Lo abrimos y revisamos pieza por pieza.</p></div></section>
+<section class="t conpal" data-a="9.95" data-b="11.2"><div><h2>Súbela tú, <br><i>a ver.</i></h2><p id="dicho" aria-live="polite">Lleva la manija hasta la línea roja y suéltala.</p><div class="manija"><div class="riel"><button id="palanca" aria-label="Subir la cabina hasta el piso"></button></div></div></div></section>
+<section class="t" data-a="11.3" data-b="12.25"><div><h2>Así debe quedar: <i>al ras.</i></h2><p>El piso y la cabina, en una misma línea.</p></div></section>
+<section class="t fin" id="final" data-a="12.5" data-b="99"><div><h2>Que vuelva a llegar <i class="sube">parejo.</i></h2><button class="btn" id="pide"><span></span>Pide una revisión</button><p id="aviso" role="status"></p><p class="nota">Nivel es un taller inventado para este ejemplo.</p></div></section>
+<div class="e" data-p="polea"><span>Polea</span></div><div class="e" data-p="freno"><span>Freno</span></div><div class="e" data-p="motor"><span>Motor</span></div><div class="e" data-p="cables"><span>Cables</span></div>
+</main>
+<script>@@JS@@</script></body></html>
