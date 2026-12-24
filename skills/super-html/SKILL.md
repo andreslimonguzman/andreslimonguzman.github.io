@@ -1,11 +1,11 @@
 ---
 name: super-html
-description: "La skill de Andrés para hacer páginas HTML de nivel premio: escena propia en 3D, luz, animación atada al dedo, letra y color con dirección, todo en un solo archivo (referencia de gusto: auday.ai). Junta dirección, material, movimiento y crítica, y carga solo lo que cada página necesita. Úsala siempre que Andrés pida una página HTML, landing, invitación, presentación web, portafolio, menú, lanzamiento o historia, o diga «super html», «como Auday», «con movimiento», «en 3D», «que se vea padre» o «que no se vea básica», aunque no nombre la skill. Tiene prioridad sobre Hallmark, que solo entra si Andrés la nombra. No es para apps, tableros, formularios ni documentos de texto."
+description: "La skill de Andrés para hacer páginas HTML de nivel premio: escena propia en 3D, luz, animación atada al dedo, letra y color con dirección, todo en un solo archivo (referencia de gusto: auday.ai). Junta dirección, material, movimiento y crítica; trae un banco de ideas de 1,057 páginas de 27 temas para mezclar lo mejor de mundos distintos al de la página, y carga solo lo que cada página necesita. Úsala siempre que Andrés pida una página HTML, landing, invitación, presentación web, portafolio, menú, lanzamiento o historia, o diga «super html», «como Auday», «con movimiento», «en 3D», «que se vea padre» o «que no se vea básica», aunque no nombre la skill. Tiene prioridad sobre Hallmark, que solo entra si Andrés la nombra. No es para apps, tableros, formularios ni documentos de texto."
 ---
 
 # Super HTML
 
-Una página básica es un objeto y una frase sobre un fondo vacío. Una buena es un **momento**: alguien, en algún lugar, a alguna hora. Andrés ya rechazó páginas llenas de efectos que sí funcionaban; lo que faltaba era guion y material propio. Por eso el orden aquí es dirección, material, fotos fijas y, hasta el final, movimiento.
+Una página básica es un objeto y una frase sobre un fondo vacío. Una buena es un **momento**: alguien, en algún lugar, a alguna hora. Andrés ya rechazó páginas llenas de efectos que sí funcionaban; lo que faltaba era guion, sorpresa y material propio. Por eso el orden aquí es dirección con mezcla, material, fotos fijas y, hasta el final, movimiento.
 
 Trabajas como director: tú escoges qué ayudantes entran. Cargar todo en cada página la vuelve un catálogo.
 
@@ -14,25 +14,25 @@ Trabajas como director: tú escoges qué ayudantes entran. Cargar todo en cada p
 | Archivo | Cuándo |
 |---|---|
 | `references/direccion.md` | Siempre, antes de escribir código |
+| `references/mezcla.md` y `scripts/banco.py` | Siempre, durante la dirección. Traen ideas de temas distintos al de la página |
+| `references/movimientos.md` | Siempre que algo se arme, cambie o responda. Se escoge por función |
 | `references/numeros.md` | Siempre, al construir. Es la única tabla de medidas |
 | `references/critica.md` | Siempre, antes de entregar |
 | `references/material.md` | Cuando hay que producir la escena, el objeto o las fotos (casi siempre) |
-| `ejemplos/lampara/` | Al construir con luz separada, desarmado o escenario fijo: es la página que sirve de vara y de código base |
 | `references/tecnicas.md` | Para escoger la técnica de la pieza central |
 | `references/3d.md` | Si el objeto se gira o se toca en vivo |
 | `references/recorrido.md` | Si la cámara viaja por un lugar |
 | `references/particulas.md` | Si algo se arma o se deshace en puntos |
-| `references/escenas.md` | Solo para un detalle suelto; nunca para la portada |
 
 **Otras skills instaladas.** Impeccable es el único crítico de oficio y entra al final. mobile-native, si algo se siente mal en el teléfono. ElevenLabs u otros generadores de paga, solo si Andrés lo pide en ese momento. Hallmark no se mezcla: pide un solo patrón de desplazamiento y choca con esto.
 
 ## Proceso
 
 ### 1. Dirección
-Llena el guion de `direccion.md`: idea, motivo, conductor, pieza central, escenas, material. Enséñaselo a Andrés en pocas líneas y espera su «va»; cambiar de rumbo aquí cuesta un minuto. Usa su contenido real. Lo que falte se queda «por aclarar».
+Pregunta qué debe hacer quien llega y qué material hay (fotos, producto, logo, datos). Escribe la frase de la idea. Luego sigue `mezcla.md`: escoge un anfitrión del propio tema, pide dos repartos al banco y trae de una a tres invitadas de temas lejanos, traducidas al material de la casa. Con eso llena el guion de `direccion.md` y di de qué mundo viene cada pieza. No copies la página de donde salió: a nadie le sirve un iglú ajeno. Enséñaselo a Andrés en pocas líneas y espera su «va»; cambiar de rumbo aquí cuesta un minuto. Usa su contenido real. Lo que falte se queda «por aclarar».
 
 ### 2. Material
-Pregúntale qué tiene (fotos, producto, logo, datos). Con lo que falte, prodúcelo: una escena propia hecha en Blender es gratis y no se parece a la de nadie. Una página sin imagen propia no se rescata con efectos.
+Junta lo que Andrés te dio. Lo que falte, prodúcelo: una escena propia hecha en Blender es gratis y no se parece a la de nadie. Una página sin imagen propia no se rescata con efectos.
 
 ### 3. Tres fotos fijas
 Antes de animar, haz la portada, el momento central y el cierre como imágenes quietas, en celular y en computadora, con su letra puesta. Ponlas junto a `auday.ai`. Si quietas se ven básicas, regresa al paso 1 o 2. Enséñaselas a Andrés: juzga imágenes, no descripciones.
@@ -62,6 +62,9 @@ Un archivo o una liga privada. Dile qué se revisó y qué no: el navegador de p
 
 ## Lista de entrega
 
+- [ ] La acción principal se puede hacer desde la primera pantalla.
+- [ ] Por lo menos una pieza viene de un tema lejano y todo se siente de una sola casa.
+- [ ] Pasa algo que se le puede contar a un amigo en una frase.
 - [ ] Hay una imagen propia que nadie más podría tener.
 - [ ] Algo se queda en pantalla de principio a fin y cambia con la historia.
 - [ ] El título compone la escena: toca, tapa o queda detrás de algo.

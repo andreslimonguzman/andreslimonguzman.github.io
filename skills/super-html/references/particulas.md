@@ -9,4 +9,3 @@ Notas a partir de cool-particles (MIT, Kelvin Adithya, kelvinkn17/skills). Solo 
 - Azar con semilla fija, para que siempre salga igual.
 - Con movimiento reducido, la figura final quieta.
 
-Código propio que ya funciona: `assets/efectos.html`, escenas `e1` y `e2`.

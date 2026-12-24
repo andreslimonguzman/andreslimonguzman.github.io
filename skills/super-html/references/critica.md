@@ -13,7 +13,9 @@ Andrés ha rechazado cuatro intentos, casi siempre por esto. Contesta mirando, n
 5. ¿Los cambios suceden o solo se desvanecen?
 6. ¿Hay algo que se descubre al mirar de cerca?
 7. ¿La letra compone la pantalla o nada más está encima?
-8. Puesta junto a `auday.ai`, ¿parece del mismo nivel? Pon las dos capturas lado a lado.
+8. ¿Se puede decir qué idea vino de otro mundo y aun así parece una sola página? Tapa el logo y compara tres capturas.
+9. ¿Pasa algo que se cuente después, o solo está bonita?
+10. Puesta junto a `auday.ai`, ¿parece del mismo nivel? Pon las dos capturas lado a lado.
 
 Una respuesta mala regresa a la dirección o al material. No se arregla con más efectos.
 

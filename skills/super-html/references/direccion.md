@@ -4,18 +4,23 @@ Destilado de Struq (MIT, struqapp/struq-design), con cambios para el gusto de An
 
 ## El guion
 
-Escríbelo y enséñaselo a Andrés en pocas líneas. Es el único momento barato para cambiar de rumbo.
+Es tu nota interna y el único momento barato para cambiar de rumbo. A Andrés le enseñas de 8 a 12 líneas: la idea, qué pasa en la pieza central, qué mueve el visitante, de qué mundos vienen las piezas, qué se ve en cada escena y qué falta.
 
 ```
+Para qué: quién llega, con cuánta prisa y la única acción que debe hacer (llamar, reservar, comprar, entender)
 Idea: un punto de vista, no una descripción
 Motivo: un solo recurso visual que viaja por toda la página
 Palabras del oficio: 3 a 5 (materiales, piezas, medidas del tema)
 Conductor: lo que nunca sale de pantalla y cada escena transforma
 Pieza central: qué le pasa al objeto, en una frase que le contarías a un amigo
+Mezcla: | papel | idea | de qué mundo viene | a qué se tradujo |
+Control: qué mueve el visitante y qué cambia de verdad
+Movimientos: números de `movimientos.md`
 Escenas: | fuerte o quieta | qué se ve | qué dice | cómo entrega a la siguiente |
 Material: qué hay, qué falta, de dónde sale
 ```
 
+- **Para qué.** La acción está a la mano desde la primera pantalla y regresa al final. Nadie debería ver toda la película para encontrar el teléfono.
 - **Idea.** «Hotel chico detrás de las dunas» describe. «Aquí oyes el mar antes de verlo» dirige: dice qué esconder al abrir y qué entregar en la pieza central. Si la frase sirve para otro cliente, todavía no es la idea.
 - **Motivo.** Uno: línea, marco, ventana, corte, palabra o campo de luz. Sale en portada, pieza central y cierre, y cambia un poco cada vez.
 - **Conductor.** Es la diferencia más clara entre una película y un montón de secciones. Puede ser un producto, un marco, un retrato, una luz o un trazo. Se monta una sola vez, y las escenas le cambian lugar, tamaño, luz o contenido.
@@ -23,7 +28,7 @@ Material: qué hay, qué falta, de dónde sale
 
 ## Ritmo
 
-- Fuertes: portada, pieza central y a lo mucho una más, nunca juntas. Entre dos escenas fijas, una normal.
+- Fuertes: portada, pieza central y a lo mucho una más, nunca juntas. Entre dos fuertes va por lo menos una quieta, que se desplaza normal, sin detener la pantalla.
 - Una escena quieta también está compuesta: contraste de tamaño, una imagen real o un detalle dibujado. Una frase sola en fondo liso es un hueco.
 - Dos escenas seguidas no repiten acomodo. «Foto con texto a la izquierda» se usa una vez.
 - Al menos un cambio de temperatura en la página: de noche a día, de oscuro a papel, de lejos a muy cerca.

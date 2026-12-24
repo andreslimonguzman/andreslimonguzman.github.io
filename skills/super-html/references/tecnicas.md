@@ -4,8 +4,8 @@ El salto no viene de sumar efectos: viene de que la imagen **cambie de estado** 
 
 | Técnica | Cuándo sí | Cómo | Peso aproximado |
 |---|---|---|---|
-| **Luz separada** | Un lugar que vive horas distintas, algo que se prende, una perilla real | Un render por fuente de luz con la misma cámara; el lienzo los suma. Código en `ejemplos/lampara/` | 100 a 300 KB por encuadre |
-| **Desarmar el objeto** | Producto, máquina, receta, proceso | Una imagen por pieza con cámara ortográfica y el dibujo de línea del mismo modelo. `ejemplos/lampara/` | menos de 300 KB |
+| **Luz separada** | Un lugar que vive horas distintas, algo que se prende, una perilla real | Un render por fuente de luz con la misma cámara; el lienzo los suma. Ver `material.md` | 100 a 300 KB por encuadre |
+| **Desarmar el objeto** | Producto, máquina, receta, proceso | Una imagen por pieza con cámara ortográfica y el dibujo de línea del mismo modelo. | menos de 300 KB |
 | **Foto que cambia de luz** | Piedra, arquitectura, comida, producto o tela, con luz pareja en la foto original | Foto más mapa de profundidad; relieve y sombra calculados. Mapa en PNG, nunca comprimido con pérdida. No cambia el cielo | 200 KB |
 | **Costura de material** | El tema tiene un material que rompe, mancha, repara o crece | La foto termina en tinta, niebla, oro, raíces o curvas de nivel en vez de una orilla recta | 5 KB más la foto |
 | **Foto con volumen** | Retrato o lugar, movimiento muy leve | Mapa de profundidad y 1 a 2 % de desplazamiento. Con más, el fondo se estira | 4 KB más la foto |
