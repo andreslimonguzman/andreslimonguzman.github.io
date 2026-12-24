@@ -1,76 +1,57 @@
 ---
 name: super-html
-description: "La skill de Andrés para hacer páginas HTML de nivel premio: escena propia en 3D, luz, animación atada al dedo, letra y color con dirección, todo en un solo archivo (referencia de gusto: auday.ai). Junta dirección, material, movimiento y crítica; trae un banco de ideas de 1,057 páginas de 27 temas para mezclar lo mejor de mundos distintos al de la página, y carga solo lo que cada página necesita. Úsala siempre que Andrés pida una página HTML, landing, invitación, presentación web, portafolio, menú, lanzamiento o historia, o diga «super html», «como Auday», «con movimiento», «en 3D», «que se vea padre» o «que no se vea básica», aunque no nombre la skill. Tiene prioridad sobre Hallmark, que solo entra si Andrés la nombra. No es para apps, tableros, formularios ni documentos de texto."
+description: "La skill de Andrés para hacer páginas HTML de nivel premio: idea propia, cosas que se arman, se transforman y responden a la mano, luz, letra y color con dirección, todo en un solo archivo (referencia de gusto: auday.ai). Trae un banco depurado de 139 ideas, ordenadas por lo que hacen y para qué página sirven, para mezclar lo mejor de temas distintos al de la página. Úsala siempre que Andrés pida una página HTML, landing, invitación, presentación web, portafolio, menú, lanzamiento o historia, o diga «super html», «como Auday», «con movimiento», «en 3D», «que se vea padre» o «que no se vea básica», aunque no nombre la skill. Tiene prioridad sobre Hallmark, que solo entra si Andrés la nombra. No es para apps, tableros, formularios ni documentos de texto."
 ---
 
 # Super HTML
 
-Una página básica es un objeto y una frase sobre un fondo vacío. Una buena es un **momento**: alguien, en algún lugar, a alguna hora. Andrés ya rechazó páginas llenas de efectos que sí funcionaban; lo que faltaba era guion, sorpresa y material propio. Por eso el orden aquí es dirección con mezcla, material, fotos fijas y, hasta el final, movimiento.
+Lo básico no se arregla con más efectos. Andrés ya vio páginas con mucho 3D y mucho trabajo que lo dejaron frío, porque eran la misma pantalla repetida y nadie le preguntó antes de gastar la noche. Aquí la idea se decide barato, se le enseña pronto y solo se construye lo que ya le gustó.
 
-Trabajas como director: tú escoges qué ayudantes entran. Cargar todo en cada página la vuelve un catálogo.
+## El camino
 
-## Qué cargar
+### 1. Encargo (una pregunta, no diez)
+Para quién es, qué debe hacer quien llega y qué hay de verdad: fotos, logo, producto, datos. Si pide «un ejemplo», propón tres cosas suyas o de alguien que conozca; un negocio inventado no le importa a nadie, tampoco a él.
 
-| Archivo | Cuándo |
-|---|---|
-| `references/direccion.md` | Siempre, antes de escribir código |
-| `references/mezcla.md` y `scripts/banco.py` | Siempre, durante la dirección. Traen ideas de temas distintos al de la página |
-| `references/movimientos.md` | Siempre que algo se arme, cambie o responda. Se escoge por función |
-| `references/numeros.md` | Siempre, al construir. Es la única tabla de medidas |
-| `references/critica.md` | Siempre, antes de entregar |
-| `references/material.md` | Cuando hay que producir la escena, el objeto o las fotos (casi siempre) |
-| `references/tecnicas.md` | Para escoger la técnica de la pieza central |
-| `references/3d.md` | Si el objeto se gira o se toca en vivo |
-| `references/recorrido.md` | Si la cámara viaja por un lugar |
-| `references/particulas.md` | Si algo se arma o se deshace en puntos |
+### 2. Tres ideas distintas
+Lee `references/direccion.md` y pide ideas al banco. Arma **tres** direcciones que no se parezcan en nada: otro mundo, otro acomodo, otra luz.
 
-**Otras skills instaladas.** Impeccable es el único crítico de oficio y entra al final. mobile-native, si algo se siente mal en el teléfono. ElevenLabs u otros generadores de paga, solo si Andrés lo pide en ese momento. Hallmark no se mezcla: pide un solo patrón de desplazamiento y choca con esto.
+```
+python3 scripts/banco.py mezcla --para lugar --fuera comida
+```
 
-## Proceso
+### 3. Alto 1: que escoja viendo
+Haz las tres portadas como imagen, vertical y rápida: letra real, color real, foto o dibujo de verdad. Nada de escena final ni de código fino. Mándaselas juntas con una frase cada una y **espera**. No más de media hora de trabajo antes de este alto.
 
-### 1. Dirección
-Pregunta qué debe hacer quien llega y qué material hay (fotos, producto, logo, datos). Escribe la frase de la idea. Luego sigue `mezcla.md`: escoge un anfitrión del propio tema, pide dos repartos al banco y trae de una a tres invitadas de temas lejanos, traducidas al material de la casa. Con eso llena el guion de `direccion.md` y di de qué mundo viene cada pieza. No copies la página de donde salió: a nadie le sirve un iglú ajeno. Enséñaselo a Andrés en pocas líneas y espera su «va»; cambiar de rumbo aquí cuesta un minuto. Usa su contenido real. Lo que falte se queda «por aclarar».
+Si ninguna le mueve nada, no las pulas: tira las tres y vuelve al paso 2.
 
-### 2. Material
-Junta lo que Andrés te dio. Lo que falte, prodúcelo: una escena propia hecha en Blender es gratis y no se parece a la de nadie. Una página sin imagen propia no se rescata con efectos.
+### 4. Alto 2: diez segundos en movimiento
+Construye solo el momento central de la escogida, donde pasa lo que se va a contar, y enséñaselo funcionando en su teléfono o en video. No más de una hora de trabajo antes de este alto. Aquí se juzga si emociona; todavía es barato tirarlo.
 
-### 3. Tres fotos fijas
-Antes de animar, haz la portada, el momento central y el cierre como imágenes quietas, en celular y en computadora, con su letra puesta. Ponlas junto a `auday.ai`. Si quietas se ven básicas, regresa al paso 1 o 2. Enséñaselas a Andrés: juzga imágenes, no descripciones.
+**Sin su «va» no se sigue.** Si no contesta, deja lo que hay y para. Nunca uses la noche en algo que no ha visto. Si pidió que no le preguntaras, haz solo las tres portadas y el momento central de la mejor, y entrégale eso.
 
-### 4. Escenario
-Un solo lienzo fijo de principio a fin, movido por una sola línea de tiempo. Las escenas le cambian luz, encuadre o contenido; no se apilan secciones independientes. El celular lleva su propia composición, no un recorte de la horizontal.
+### 5. Construye lo demás
+Lee `references/construir.md`; `references/movimientos.md`, solo si necesitas la receta de un efecto. Todo va en un archivo que abre con doble clic y sin internet.
 
-### 5. Movimiento
-Primero la pieza central. Todo sale del avance del dedo, así al subir se deshace igual. Al menos una cosa responde a la mano (una perilla, un acabado, algo que se arrastra) y cambia la escena de verdad.
+### 6. Míralo como extraño
+`node scripts/revisa.js pagina.html carpeta` y **abre las dos hojas de contacto**. Si puedes, dáselas a otro agente con el encargo y nada más. Contesta viendo:
 
-### 6. Un solo archivo
-Imágenes, letras y código van dentro del HTML. Meta: menos de 4 MB; tope: 8. Se abre con doble clic y sin internet.
+1. **¿Son muchas pantallas o una repetida?** Tapa el texto. Si más de dos comparten acomodo (letra a la izquierda, objeto a la derecha), recompón.
+2. ¿Hay pantallas con media superficie vacía o de un color plano sin que pase nada?
+3. ¿El objeto parece juguete de plástico o cuartito 3D de banco de imágenes?
+4. ¿Hay una persona, una mano, un lugar o un material que se sienta de verdad?
+5. ¿Qué le contaría Andrés a un amigo? Si la respuesta es «sube y baja», falta la sorpresa.
+6. Junto a `auday.ai`, ¿aguanta?
 
-### 7. Crítica
-Corre `node scripts/revisa.js pagina.html carpeta` y **abre las capturas**. Luego `critica.md`: ojos frescos, hasta cinco cambios y a lo mucho tres vueltas.
+Un «no» en 1, 4 o 5 regresa a la idea. Lo demás se corrige: hasta cinco cambios y dos vueltas. Para el pulido fino usa Impeccable si está instalada; no le permitas cambiar la dirección.
 
-### 8. Entrega
-Un archivo o una liga privada. Dile qué se revisó y qué no: el navegador de prueba no demuestra que vaya fluida en su iPhone, así que pídele que la abra ahí. No compartas ni publiques sin su OK.
+### 7. Entrega
+Un archivo o una liga privada. Di qué revisaste y qué no: la fluidez en su iPhone solo se sabe en su iPhone. No publiques ni compartas sin su OK.
 
-## Lo que no entra
+## Lo que no se negocia
 
-- Vidrio líquido, bolas de color borrosas, degradado morado, neón: gritan plantilla.
-- Desplazamiento secuestrado. El dedo manda.
-- Dos demostraciones de fuerza en la misma página.
-- Código de terceros sin leer su licencia. Las fuentes usadas y sus condiciones están en `references/tecnicas.md`.
-- Datos, reseñas, premios o clientes inventados. Una marca de prueba se avisa como inventada.
-
-## Lista de entrega
-
-- [ ] La acción principal se puede hacer desde la primera pantalla.
-- [ ] Por lo menos una pieza viene de un tema lejano y todo se siente de una sola casa.
-- [ ] Pasa algo que se le puede contar a un amigo en una frase.
-- [ ] Hay una imagen propia que nadie más podría tener.
-- [ ] Algo se queda en pantalla de principio a fin y cambia con la historia.
-- [ ] El título compone la escena: toca, tapa o queda detrás de algo.
-- [ ] Ninguna pantalla vacía al 0, 33, 66 y 100 % de cada escena, de ida y de vuelta.
-- [ ] No hay dos escenas seguidas con el mismo acomodo.
-- [ ] En 390 px se lee todo, nada se corta y los botones miden 44 px o más.
-- [ ] Contraste de 4.5 en texto normal y 3 en títulos grandes, medido sobre la imagen.
-- [ ] Con movimiento reducido, sin WebGL y sin JavaScript se entiende y se ve digna.
-- [ ] Abre con doble clic, sin errores y sin pedir nada a internet.
+- **Celular primero:** 390 px, composición propia, botones de 44 px, nada cortado. La acción principal, a la mano desde la primera pantalla.
+- **Movimiento reducido, sin WebGL y sin JavaScript:** se entiende y se ve digna.
+- **Nada inventado:** ni precios, premios, reseñas, clientes, cifras ni direcciones. Lo que falte se le dice. Una marca de prueba se avisa como inventada.
+- **Licencias:** nada de terceros sin leer la suya. Generadores de paga (ElevenLabs incluido), no.
+- **El dedo manda:** nunca secuestres el desplazamiento.
+- Contraste de 4.5 en texto y 3 en títulos, medido sobre la imagen.

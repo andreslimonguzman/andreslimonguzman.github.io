@@ -1,77 +1,73 @@
-# Dirección: qué película es esta página
+# Dirección: la idea antes que el efecto
 
-Destilado de Struq (MIT, struqapp/struq-design), con cambios para el gusto de Andrés y para un solo HTML. Léelo siempre antes de escribir código.
+## 1. La frase
 
-## El guion
+Escríbela antes de abrir el banco y sin nombrar un estilo. «Hotel chico tras las dunas» describe; «aquí oyes el mar antes de verlo» dirige: dice qué esconder y qué entregar. Si sirve para otro cliente, todavía no es.
 
-Es tu nota interna y el único momento barato para cambiar de rumbo. A Andrés le enseñas de 8 a 12 líneas: la idea, qué pasa en la pieza central, qué mueve el visitante, de qué mundos vienen las piezas, qué se ve en cada escena y qué falta.
+## 2. El banco
+
+`datos/banco.tsv` trae 139 ideas escogidas de 1,057 páginas. No lo leas entero.
 
 ```
-Para qué: quién llega, con cuánta prisa y la única acción que debe hacer (llamar, reservar, comprar, entender)
-Idea: un punto de vista, no una descripción
-Motivo: un solo recurso visual que viaja por toda la página
-Palabras del oficio: 3 a 5 (materiales, piezas, medidas del tema)
-Conductor: lo que nunca sale de pantalla y cada escena transforma
-Pieza central: qué le pasa al objeto, en una frase que le contarías a un amigo
-Mezcla: | papel | idea | de qué mundo viene | a qué se tradujo |
-Control: qué mueve el visitante y qué cambia de verdad
-Movimientos: números de `movimientos.md`
-Escenas: | fuerte o quieta | qué se ve | qué dice | cómo entrega a la siguiente |
-Material: qué hay, qué falta, de dónde sale
+python3 scripts/banco.py mezcla --para evento --fuera eventos        # dos ideas por categoría
+python3 scripts/banco.py lista  --hace cerrar --para producto        # una categoría completa
+python3 scripts/banco.py busca  "esperar destapar luz" --fuera comida
+python3 scripts/banco.py categorias                                  # cuántas hay y los mundos
 ```
 
-- **Para qué.** La acción está a la mano desde la primera pantalla y regresa al final. Nadie debería ver toda la película para encontrar el teléfono.
-- **Idea.** «Hotel chico detrás de las dunas» describe. «Aquí oyes el mar antes de verlo» dirige: dice qué esconder al abrir y qué entregar en la pieza central. Si la frase sirve para otro cliente, todavía no es la idea.
-- **Motivo.** Uno: línea, marco, ventana, corte, palabra o campo de luz. Sale en portada, pieza central y cierre, y cambia un poco cada vez.
-- **Conductor.** Es la diferencia más clara entre una película y un montón de secciones. Puede ser un producto, un marco, un retrato, una luz o un trazo. Se monta una sola vez, y las escenas le cambian lugar, tamaño, luz o contenido.
-- **Pieza central.** Busca un objeto del mundo del tema y pregunta qué hace: se abre, se dobla, se llena, se desarma, se enciende. Obedece a su material y se deshace al subir.
+- `--para`: negocio, producto, lugar, evento, portafolio, historia.
+- `--fuera`: el mundo de la página y sus vecinos. Un restaurante que mira restaurantes sale igual a todos.
+- `--sin P0012,P0329`: lo que ya usaste con Andrés.
 
-## Ritmo
-
-- Fuertes: portada, pieza central y a lo mucho una más, nunca juntas. Entre dos fuertes va por lo menos una quieta, que se desplaza normal, sin detener la pantalla.
-- Una escena quieta también está compuesta: contraste de tamaño, una imagen real o un detalle dibujado. Una frase sola en fondo liso es un hueco.
-- Dos escenas seguidas no repiten acomodo. «Foto con texto a la izquierda» se usa una vez.
-- Al menos un cambio de temperatura en la página: de noche a día, de oscuro a papel, de lejos a muy cerca.
-
-## Cómo se pasa de una escena a otra
-
-El cambio debe **suceder**: la cámara entra por una puerta, una superficie tapa la lente, un marco crece hasta ser la escena, la luz se apaga. Opciones que casi siempre sirven:
-
-| Paso | Números de arranque |
+| Hace | Pregunta |
 |---|---|
-| Marco que crece hasta llenar | 0.8 a 1 pantalla; el color cambia en el último 15 % |
-| Foto grande que se vuelve tarjeta | escala 0.6 a 0.75 y esquinas de 0 a 24 px |
-| Forma que se abre | `clip-path` en 2 o 3 pantallas |
-| Plancha que sube encima | la siguiente entra antes de que salga la anterior, 0.3 a 0.5 de encime |
-| Corte por un objeto | se entra a algo que existe en las dos escenas |
+| abrir | ¿Qué pasa en los primeros tres segundos? |
+| armarse | ¿Qué se construye frente a ti? |
+| transformarse | ¿Qué se vuelve otra cosa? |
+| recorrer | ¿Por dónde viajas o detrás de quién? |
+| tocar | ¿Qué responde a la mano? |
+| tuya | ¿Qué cambia por ser tú, a esta hora? |
+| disfraz | ¿Qué objeto finge ser la página? |
+| letra | ¿Qué hacen las palabras, además de decir? |
+| luz | ¿Qué cambia cuando cambia la luz? |
+| sorprender | ¿Qué se cuenta después? |
+| cerrar | ¿Con qué te vas? |
 
-El fundido de foto a foto se ve barato si se repite. Permítelo solo cuando cambia la hora o la luz del **mismo encuadre**, una vez por página, y con el texto viejo ya afuera.
+La primera línea de cada idea es lo que hace la página original; «Tradúcela» es propuesta nuestra. `visto: imagen` quiere decir que la idea se ve en la captura; `a medias`, que se vio la página, pero el efecto se sabe por su ficha. **Nadie vio ninguna moverse.** Cerrar es la categoría más flaca (6) y no trae nada para portafolio; en lugar casi no hay sorpresas. Ahí inventa desde el objeto del tema.
 
-## Letra
+## 3. La mezcla
 
-- Contraste de tamaño fuerte: título muy grande contra texto de 16 a 18 px. La letra compone la pantalla; no es un encabezado encima.
-- Pesos ligeros en títulos con serifa. Una familia de título con carácter y una de texto callada.
-- A Andrés le gusta Auday: serifa fina en cursiva con una sans limpia. Es referencia de nivel, no plantilla: escoge la pareja por el tema.
-- Deja aire para acentos y para g, j, p, q, y. Mide con la letra ya cargada.
-- Sin etiquetitas en mayúsculas espaciadas arriba de los títulos y sin 01/02/03 de adorno.
+1. **El anfitrión lo pone el tema:** un objeto, lugar o material de ese oficio. Manda en luz, color y material.
+2. **De una a tres invitadas** de mundos lejanos. Toma lo que hacen, no cómo se ven.
+3. **Tradúcelas.** Si la casa es de papel, el menú es una pestaña de papel, no un vidrio.
+4. **Quita.** Si sin una pieza la frase se entiende igual, sale.
 
-## Color y luz
+Se llevan: un dato del visitante con una transformación; un formato serio con una marca a mano; un gesto chico con un cambio total de luz. Chocan: dos transformaciones grandes; tablero para escoger con paseo de cámara; juego en la entrada con visitante de prisa.
 
-- La paleta sale de la foto o del objeto principal, no de una rueda de color. Apagada, con un acento usado poco.
-- Ni blanco ni negro puros. Todo color vive como variable en `:root`.
-- La luz tiene origen: una ventana, una lámpara, una vela. Nada de bolas de color borrosas, neón ni degradado morado.
-- El velo sobre una foto es el más ligero que dé contraste. Mejor escoger una foto con lado tranquilo.
+**Ejemplo.** Chequeos médicos, «tu cuerpo lleva la cuenta». Anfitrión: la tira de papel del electro. Das tu fecha de nacimiento y la tira se recalcula con tus años (de ciencia, P0539); el título cambia de tinta donde lo cruza la línea (de software, P0431); al final la tira se corta y es tu comprobante para pedir cita (de moda, P0419). Tres mundos, un solo papel.
 
-## Cuánto dura un texto
+## 4. Tres pantallas que no se parezcan
 
-| Texto | Se sostiene |
-|---|---|
-| Título de 1 a 3 palabras | 0.75 pantallas |
-| Frase de 4 a 17 palabras | 1 a 1.4 pantallas |
-| Párrafo de hasta 60 palabras | 1.5 pantallas, o sección normal |
+La continuidad la da el relevo: lo último de una escena se vuelve lo primero de la siguiente. **No** la da repetir el mismo objeto toda la página. Escribe la lista y revisa que cada escena cambie por lo menos dos cosas:
 
-El anterior sale por completo antes de que entre el siguiente en el mismo lugar. Mientras tanto la imagen se sigue moviendo, para que nunca haya pantalla vacía. (Números de stagecraft, MIT.)
+| Escena | Distancia (lejos, medio, muy cerca) | Dónde va la letra | Material y luz | Qué pasa | Qué entrega a la siguiente |
+|---|---|---|---|---|---|
 
-## Honestidad
+- De 4 a 6 escenas. Dos fuertes y una central; entre fuertes, una callada pero compuesta.
+- Por lo menos una pantalla sin objeto grande, una muy de cerca y una donde la letra **es** la imagen.
+- Algo se mueve solo, despacio, aunque el dedo esté quieto: Andrés odia lo quieto. Lo demás obedece al dedo y se deshace al subir.
+- La sorpresa rompe la regla que la página venía enseñando. Tocar algo tiene premio: no pidas un trabajo para que todo quede como estaba.
+- El corte **sucede**: algo tapa la lente, un marco crece, se entra por un hueco. Fundido de foto a foto, máximo uno.
 
-No inventes precios, premios, clientes, reseñas, direcciones ni cifras. Lo que falte se omite de la página y se le dice a Andrés. Una marca ficticia de prueba se avisa como ficticia.
+## 5. Letra, color y luz
+
+- Una familia de título con carácter y una callada para leer. Escógela por el tema; serifa fina en cursiva es Auday, no la regla.
+- Tamaño con contraste fuerte. El título toca, tapa o queda detrás de algo.
+- El color sale del material o la foto. Uno manda, uno acompaña y uno se guarda para el momento central. Cambiar el fondo plano en cada escena no es dirección de color.
+- La luz viene de algo: ventana, foco, pantalla, sol.
+
+**Lo gastado.** Fuera, salvo que el tema dé una razón: fondo casi negro porque sí, nombre gigante como única idea, título centrado con botón, degradado morado, bolas borrosas, vidrio líquido, neón, objeto 3D que flota sin que le pase nada, cuartito isométrico, foto a pantalla llena con frase, escritorio de computadora viejo, 01/02/03 de adorno. Auday usa morado y etiquetas chicas, y le quedan: lo sostienen personas, manos y un producto real.
+
+## 6. Lo que ve Andrés
+
+Por cada dirección: portada, la frase, qué pasa en el centro y de qué mundo viene cada pieza. Cuatro renglones. Nunca copies textos, marcas, imágenes ni el dibujo de la página original.
